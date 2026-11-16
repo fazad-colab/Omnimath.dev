@@ -175,9 +175,6 @@ const levelsData = {
   }
 };
 
-const USERS_KEY = "omnimath_users";
-const CURRENT_USER_KEY = "omnimath_current_user";
-
 let currentLevel = "college";
 let currentClass = "6e";
 let currentUser = null;
@@ -864,31 +861,6 @@ function buildQuestionSet(level, className, count) {
   return result;
 }
 
-function getUsers() {
-  try {
-    return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
-  } catch {
-    return [];
-  }
-}
-
-function saveUsers(users) {
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
-}
-
-function setCurrentUser(user) {
-  currentUser = user;
-  localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
-}
-
-function getCurrentUser() {
-  try {
-    return JSON.parse(localStorage.getItem(CURRENT_USER_KEY)) || null;
-  } catch {
-    return null;
-  }
-}
-
 function getUserLevelFromXp(xp) {
   if (xp >= 2000) return 10;
   if (xp >= 1500) return 9;
@@ -921,17 +893,7 @@ function showNotificationBubble(message) {
 }
 
 function updateDashboardStats() {
-  const statScore = document.getElementById("statScore");
-  const statCombo = document.getElementById("statCombo");
-  const statSessions = document.getElementById("statSessions");
-  const statCourses = document.getElementById("statCourses");
-
-  const percent = quizQuestions.length ? Math.round((score / quizQuestions.length) * 100) : 0;
-
-  statScore.textContent = `${percent}%`;
-  statCombo.textContent = `x${maxCombo || 0}`;
-  statSessions.textContent = `${Math.max(1, Math.round((maxCombo || 1) * 2 + 4))}`;
-  statCourses.textContent = `${Math.max(1, Math.round((score || 0) + 3))}`;
+  if (typeof Compte !== "undefined") Compte.majTableau();
 }
 
 function setLevel(level) {
@@ -1018,6 +980,7 @@ function openCourseModal(course) {
   const modalContent = document.getElementById("modalContent");
 
   modalLevel.textContent = `${levelsData[currentLevel].label} • ${currentClass}`;
+  if (typeof Compte !== "undefined") Compte.coursLu(course.title);
   modalTitle.textContent = course.title;
   modalContent.innerHTML = course.content;
 
@@ -1157,7 +1120,7 @@ function launchQuiz(course) {
         const pct = Math.round((score / quizQuestions.length) * 100);
 
         document.dispatchEvent(new CustomEvent("quizFinished", {
-          detail: { percent: pct, combo: maxCombo }
+          detail: { percent: pct, combo: maxCombo, bonnes: score, total: quizQuestions.length }
         }));
 
         document.getElementById("quizResultTitle").textContent = "Session terminée";
@@ -1198,100 +1161,6 @@ function launchQuiz(course) {
   document.getElementById("quizApp").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function updateUserProfileUi() {
-  const panel = document.getElementById("userProfilePanel");
-  if (!currentUser) {
-    panel.classList.add("hidden");
-    return;
-  }
-
-  panel.classList.remove("hidden");
-  document.getElementById("profilePseudo").textContent = currentUser.pseudo;
-  document.getElementById("profileLevel").textContent = `Niveau ${currentUser.level || 1}`;
-  document.getElementById("profileXp").textContent = currentUser.xp || 0;
-  document.getElementById("profileBest").textContent = `${currentUser.bestScore || 0}%`;
-  document.getElementById("profileAge").textContent = currentUser.age || "-";
-  document.getElementById("profileClass").textContent = currentUser.classe || "-";
-  document.getElementById("profileSex").textContent = currentUser.sexe || "-";
-  document.getElementById("profileSource").textContent = currentUser.source || "-";
-}
-
-function updateMascotAppearance() {
-  const owlCard = document.querySelector(".owl-card");
-  if (!owlCard) return;
-
-  owlCard.classList.remove("evolved", "human-form");
-
-  const level = currentUser ? currentUser.level || 1 : 1;
-
-  if (level >= 7) {
-    owlCard.classList.add("human-form");
-    owlCard.querySelector(".owl-message h3").textContent = "Locky humain";
-    owlCard.querySelector(".owl-message p").textContent =
-      "Ton niveau est très élevé. Tu es devenu un mentor de mathématiques. Continue à inspirer.";
-  } else if (level >= 5) {
-    owlCard.classList.add("evolved");
-    owlCard.querySelector(".owl-message h3").textContent = "Hibou Locky";
-    owlCard.querySelector(".owl-message p").textContent =
-      "Tu progresses bien. Ton niveau augmente, ton intelligence se développe et ta mascotte évolue.";
-  } else if (level >= 3) {
-    owlCard.classList.add("evolved");
-    owlCard.querySelector(".owl-message h3").textContent = "Hibou Locky";
-    owlCard.querySelector(".owl-message p").textContent =
-      "Tu avances bien. Continue pour faire grandir ta performance.";
-  } else {
-    owlCard.querySelector(".owl-message h3").textContent = "Hibou Locky";
-    owlCard.querySelector(".owl-message p").textContent =
-      "Continue tes entraînements, la constance fait gagner les meilleurs scores.";
-  }
-
-  const miniValue = owlCard.querySelector(".mini-score-value");
-  if (miniValue) {
-    miniValue.textContent = currentUser ? `${currentUser.classe || "Niveau"} • ${currentUser.pseudo}` : "Lycée • Seconde";
-  }
-}
-
-function updateUserProgressAfterQuiz(scorePercent, comboValue) {
-  if (!currentUser) return;
-
-  const users = getUsers();
-  const index = users.findIndex((u) => u.pseudo.toLowerCase() === currentUser.pseudo.toLowerCase());
-
-  if (index === -1) return;
-
-  const xpGain = Math.max(20, Math.round(scorePercent * 1.6 + comboValue * 10));
-  users[index].xp = (users[index].xp || 0) + xpGain;
-  users[index].bestScore = Math.max(users[index].bestScore || 0, scorePercent);
-  users[index].bestCombo = Math.max(users[index].bestCombo || 0, comboValue);
-  users[index].sessions = (users[index].sessions || 0) + 1;
-  users[index].lastLogin = new Date().toISOString();
-  users[index].level = getUserLevelFromXp(users[index].xp);
-
-  currentUser = users[index];
-  setCurrentUser(currentUser);
-  saveUsers(users);
-
-  updateUserProfileUi();
-  updateMascotAppearance();
-}
-
-function showAuthFlow() {
-  const saved = getCurrentUser();
-  if (saved) {
-    currentUser = saved;
-    document.getElementById("loginFormBox").classList.add("hidden");
-    document.getElementById("registerFormBox").classList.add("hidden");
-    document.getElementById("userProfilePanel").classList.remove("hidden");
-    updateUserProfileUi();
-    updateMascotAppearance();
-  } else {
-    currentUser = null;
-    document.getElementById("userProfilePanel").classList.add("hidden");
-    document.getElementById("loginFormBox").classList.remove("hidden");
-    document.getElementById("registerFormBox").classList.add("hidden");
-  }
-}
-
 function askNotificationPermission() {
   if (!("Notification" in window)) {
     showNotificationBubble("Les notifications ne sont pas supportées sur ce navigateur.");
@@ -1323,124 +1192,6 @@ function scheduleReminder() {
     }
   }, reminderDelay);
 }
-
-document.getElementById("showLoginTab").addEventListener("click", () => {
-  document.getElementById("showLoginTab").classList.add("active");
-  document.getElementById("showRegisterTab").classList.remove("active");
-  document.getElementById("loginFormBox").classList.remove("hidden");
-  document.getElementById("registerFormBox").classList.add("hidden");
-});
-
-document.getElementById("showRegisterTab").addEventListener("click", () => {
-  document.getElementById("showRegisterTab").classList.add("active");
-  document.getElementById("showLoginTab").classList.remove("active");
-  document.getElementById("registerFormBox").classList.remove("hidden");
-  document.getElementById("loginFormBox").classList.add("hidden");
-});
-
-document.getElementById("registerForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  const pseudo = document.getElementById("regPseudo").value.trim();
-  const password = document.getElementById("regPassword").value.trim();
-  const age = Number(document.getElementById("regAge").value);
-  const classe = document.getElementById("regClass").value;
-  const sexe = document.getElementById("regSex").value;
-  const source = document.getElementById("regSource").value;
-
-  if (!pseudo || !password || !age || !classe || !sexe || !source) {
-    alert("Veuillez remplir tous les champs.");
-    return;
-  }
-
-  const users = getUsers();
-  const exists = users.some((u) => u.pseudo.toLowerCase() === pseudo.toLowerCase());
-
-  if (exists) {
-    alert("Ce pseudo est déjà utilisé. Choisissez un autre.");
-    return;
-  }
-
-  const newUser = {
-    pseudo,
-    password,
-    age,
-    classe,
-    sexe,
-    source,
-    xp: 0,
-    level: 1,
-    bestScore: 0,
-    bestCombo: 0,
-    sessions: 0,
-    lastLogin: new Date().toISOString(),
-    createdAt: new Date().toISOString()
-  };
-
-  users.push(newUser);
-  saveUsers(users);
-  setCurrentUser(newUser);
-
-  document.getElementById("registerForm").reset();
-  updateUserProfileUi();
-  updateMascotAppearance();
-  showNotificationBubble("Compte créé avec succès !");
-  showAuthFlow();
-});
-
-document.getElementById("loginForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  const pseudo = document.getElementById("loginPseudo").value.trim();
-  const password = document.getElementById("loginPassword").value.trim();
-
-  const users = getUsers();
-  const found = users.find(
-    (u) =>
-      u.pseudo.toLowerCase() === pseudo.toLowerCase() &&
-      u.password === password
-  );
-
-  if (!found) {
-    alert("Pseudo ou mot de passe incorrect.");
-    return;
-  }
-
-  found.lastLogin = new Date().toISOString();
-  setCurrentUser(found);
-
-  const updatedUsers = users.map((u) =>
-    u.pseudo.toLowerCase() === found.pseudo.toLowerCase() ? found : u
-  );
-  saveUsers(updatedUsers);
-
-  document.getElementById("loginForm").reset();
-  updateUserProfileUi();
-  updateMascotAppearance();
-  showNotificationBubble(`Bienvenue ${found.pseudo} !`);
-  showAuthFlow();
-});
-
-document.getElementById("logoutBtn").addEventListener("click", () => {
-  localStorage.removeItem(CURRENT_USER_KEY);
-  currentUser = null;
-  document.getElementById("loginFormBox").classList.remove("hidden");
-  document.getElementById("registerFormBox").classList.add("hidden");
-  document.getElementById("userProfilePanel").classList.add("hidden");
-  showNotificationBubble("Déconnexion réussie.");
-});
-
-document.getElementById("notifyBtn").addEventListener("click", askNotificationPermission);
-
-document.addEventListener("quizFinished", (event) => {
-  if (!currentUser) return;
-
-  const percent = event.detail.percent || 0;
-  const comboValue = event.detail.combo || 0;
-
-  updateUserProgressAfterQuiz(percent, comboValue);
-  showNotificationBubble(`Bravo ${currentUser.pseudo} ! +${Math.max(20, Math.round(percent * 1.6 + comboValue * 10))} XP`);
-});
 
 document.getElementById("closeModalBtn").addEventListener("click", closeCourseModal);
 document.getElementById("modalCloseSecondary").addEventListener("click", closeCourseModal);
@@ -1477,6 +1228,4 @@ if (defaultCountBtn) {
 }
 
 updateDashboardStats();
-showAuthFlow();
-updateMascotAppearance();
 scheduleReminder();

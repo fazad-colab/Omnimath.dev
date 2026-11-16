@@ -14,27 +14,23 @@
         theme: {
           extend: {
             colors: {
-              brand: {
-                50: "#f0f9ff",
-                100: "#e0f2fe",
-                200: "#bae6fd",
-                300: "#7dd3fc",
-                400: "#38bdf8",
-                500: "#0ea5e9",
-                600: "#0284c7",
-                700: "#0369a1",
-                800: "#075985",
-                900: "#0c4a6e"
-              }
+              slate: { 50: "#f4f4ff", 100: "#e9eaff", 200: "#d6d8f5", 300: "#b4b8dc", 400: "#8a8fb8", 500: "#6b6fa0", 600: "#4a4780",
+                       700: "#2b2650", 800: "#1b1633", 900: "#0d0b1c", 950: "#07060f" },
+              sky: { 300: "#7ff7ff", 400: "#00f0ff", 500: "#00d4e6", 600: "#00a8b8" },
+              emerald: { 300: "#8dffbf", 400: "#39ff88", 500: "#1fbf6b" },
+              amber: { 400: "#ffb000", 500: "#ff9d00" },
+              brand: { 400: "#00f0ff", 500: "#00d4e6" }
             },
+            fontFamily: { mono: ["ui-monospace", "Menlo", "Consolas", "monospace"] },
             boxShadow: {
-              glow: "0 0 35px rgba(74, 222, 128, 0.28)",
-              soft: "0 30px 80px rgba(15, 23, 42, 0.5)"
+              glow: "0 0 35px rgba(0, 240, 255, 0.28)",
+              soft: "0 30px 80px rgba(7, 6, 15, 0.6)"
             }
           }
         }
       };
     </script>
+    <link rel="icon" href="assets/logo.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
 
@@ -44,7 +40,9 @@
         <div class="flex items-center justify-between h-16">
           <div class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-full gradient-bg p-0.5 shadow-glow">
-              <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center font-black text-lg text-sky-400">O</div>
+              <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center font-black text-lg text-sky-400 overflow-hidden">
+                <img src="assets/logo.png" alt="Omnimath" class="w-full h-full object-cover" onerror="this.replaceWith(document.createTextNode('O'))" />
+              </div>
             </div>
             <div>
               <div class="text-xl font-black tracking-tight">
@@ -54,24 +52,33 @@
             </div>
           </div>
 
-          <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-            <a href="#accueil" class="nav-link hover:text-white transition">Accueil</a>
-            <a href="#produit" class="nav-link hover:text-white transition">Produit</a>
-            <a href="#cours" class="nav-link hover:text-white transition">Cours</a>
-            <a href="#dashboard" class="nav-link hover:text-white transition">Tableau de bord</a>
-            <a href="#demo" class="nav-link hover:text-white transition">Quiz</a>
-            <a href="#repeaux" class="nav-link hover:text-white transition">Réseaux</a>
-            <a href="#echange" class="nav-link hover:text-white transition">Échanges</a>
-            <a href="#auth" class="nav-link hover:text-white transition">Compte</a>
-            <a href="#contact" class="nav-link hover:text-white transition">Contact</a>
+          <div class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-300">
+            <a href="#accueil" data-nav class="nav-link hover:text-white transition">Accueil</a>
+            <a href="#cours" data-nav class="nav-link hover:text-white transition">Cours</a>
+            <a href="#dashboard" data-nav class="nav-link hover:text-white transition">Tableau de bord</a>
+            <a href="#demo" data-nav class="nav-link hover:text-white transition">Quiz</a>
+            <a href="#classement" data-nav class="nav-link hover:text-white transition">Classement</a>
+            <a href="#rangs" data-nav class="nav-link hover:text-white transition">Rangs</a>
+            <a href="#outils" data-nav class="nav-link hover:text-white transition">Outils</a>
+            <a href="#auth" data-nav class="nav-link hover:text-white transition">Compte</a>
+            <a href="#contact" data-nav class="nav-link hover:text-white transition">Contact</a>
           </div>
 
-          <div>
+          <div class="flex items-center gap-3">
+            <span class="etat-serveur" data-etat="?" title="État du serveur de l'appli"><i></i><span class="etat-texte">…</span></span>
+            <button id="menuMobileBtn" type="button" class="lg:hidden menu-btn" aria-label="Menu">☰</button>
             <a href="#telecharger" class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 text-sm font-bold shadow-glow hover:scale-[1.02] transition">
               Obtenir l'APK
             </a>
           </div>
         </div>
+      </div>
+      <div id="menuMobile" class="hidden lg:hidden border-t border-slate-800 bg-slate-950/95 px-4 py-3 grid grid-cols-2 gap-2 text-sm">
+        <a href="#accueil" class="menu-lien">Accueil</a><a href="#cours" class="menu-lien">Cours</a>
+        <a href="#dashboard" class="menu-lien">Tableau de bord</a><a href="#demo" class="menu-lien">Quiz</a>
+        <a href="#classement" class="menu-lien">Classement</a><a href="#rangs" class="menu-lien">Rangs</a>
+        <a href="#outils" class="menu-lien">Outils</a><a href="#auth" class="menu-lien">Compte</a>
+        <a href="#repeaux" class="menu-lien">Réseaux</a><a href="#contact" class="menu-lien">Contact</a>
       </div>
     </nav>
 
@@ -109,7 +116,7 @@
             </div>
             <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
               <div class="text-2xl font-black text-emerald-400">Hors ligne</div>
-              <div class="text-xs text-slate-400 mt-1">Sans connexion</div>
+              <div class="text-xs text-slate-400 mt-1">Quiz sans connexion · compte et classement en ligne</div>
             </div>
             <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
               <div class="text-2xl font-black text-sky-400">Collège → L2</div>
@@ -118,6 +125,16 @@
             <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
               <div class="text-2xl font-black text-emerald-400">Quiz</div>
               <div class="text-xs text-slate-400 mt-1">Math + pédagogie</div>
+            </div>
+          </div>
+
+          <div class="mt-6 max-w-4xl mx-auto direct-bloc" data-direct>
+            <div class="direct-titre"><span class="etat-serveur" data-etat="?"><i></i><span class="etat-texte">…</span></span> En direct depuis l'application</div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div class="direct-case"><b id="dJoueurs">0</b><span>joueurs inscrits</span></div>
+              <div class="direct-case"><b id="dEnLigne">0</b><span>en ligne maintenant</span></div>
+              <div class="direct-case"><b id="dReponses">0</b><span>réponses données</span></div>
+              <div class="direct-case"><b id="dRecord">0</b><span>record de RP</span></div>
             </div>
           </div>
         </div>
@@ -214,11 +231,16 @@
           <div class="flex items-center justify-between flex-wrap gap-4 mb-10">
             <div>
               <div class="section-title">Mon tableau de bord</div>
-              <h2 class="mt-3 text-3xl sm:text-4xl font-black text-white">Progression & performance</h2>
+              <h2 class="mt-3 text-3xl sm:text-4xl font-black text-white">Progression &amp; performance</h2>
             </div>
             <div class="accent-pill px-4 py-2 rounded-full text-sm font-semibold text-sky-300">
-              Session active : <span id="sessionState">En ligne</span>
+              Session : <span id="sessionState">Visiteur</span>
             </div>
+          </div>
+
+          <div class="carte-appli mb-8">
+            <div class="section-title mb-4">Mon rang dans l'appli</div>
+            <div id="carteAppliContenu"></div>
           </div>
 
           <div class="dashboard-shell grid grid-cols-1 xl:grid-cols-[1.4fr_0.8fr] gap-8">
@@ -227,25 +249,22 @@
                 <div class="stat-card">
                   <div class="stat-label">Score moyen</div>
                   <div class="stat-value" id="statScore">0%</div>
-                  <div class="stat-trend positive">+10% ce mois</div>
+                  <div class="stat-trend positive" id="trendScore">—</div>
                 </div>
-
                 <div class="stat-card">
                   <div class="stat-label">Combo max</div>
                   <div class="stat-value" id="statCombo">x0</div>
-                  <div class="stat-trend positive">Record actuel</div>
+                  <div class="stat-trend positive" id="trendCombo">—</div>
                 </div>
-
                 <div class="stat-card">
                   <div class="stat-label">Sessions</div>
                   <div class="stat-value" id="statSessions">0</div>
-                  <div class="stat-trend positive">+4 ce jour</div>
+                  <div class="stat-trend positive" id="trendSessions">—</div>
                 </div>
-
                 <div class="stat-card">
                   <div class="stat-label">Cours lus</div>
                   <div class="stat-value" id="statCourses">0</div>
-                  <div class="stat-trend positive">En progression</div>
+                  <div class="stat-trend positive" id="trendCourses">—</div>
                 </div>
               </div>
 
@@ -253,41 +272,11 @@
                 <div class="panel-head">
                   <div>
                     <div class="text-xs uppercase tracking-[0.16em] text-slate-400">Performance</div>
-                    <div class="text-xl font-bold text-white">Évolution hebdomadaire</div>
+                    <div class="text-xl font-bold text-white">Sessions des 7 derniers jours</div>
                   </div>
-                  <div class="text-sm text-emerald-400">+12.5%</div>
+                  <div class="text-sm text-emerald-400" id="weekTotal">0 session sur 7 jours</div>
                 </div>
-
-                <div class="bars">
-                  <div class="bar-group">
-                    <span class="bar" style="height: 30%"></span>
-                    <label>L</label>
-                  </div>
-                  <div class="bar-group">
-                    <span class="bar" style="height: 42%"></span>
-                    <label>M</label>
-                  </div>
-                  <div class="bar-group">
-                    <span class="bar" style="height: 58%"></span>
-                    <label>M</label>
-                  </div>
-                  <div class="bar-group">
-                    <span class="bar" style="height: 71%"></span>
-                    <label>J</label>
-                  </div>
-                  <div class="bar-group">
-                    <span class="bar" style="height: 64%"></span>
-                    <label>V</label>
-                  </div>
-                  <div class="bar-group">
-                    <span class="bar" style="height: 88%"></span>
-                    <label>S</label>
-                  </div>
-                  <div class="bar-group">
-                    <span class="bar" style="height: 96%"></span>
-                    <label>D</label>
-                  </div>
-                </div>
+                <div class="bars" id="weekBars"></div>
               </div>
 
               <div class="recent-panel">
@@ -297,50 +286,23 @@
                     <div class="text-xl font-bold text-white">Dernières actions</div>
                   </div>
                 </div>
-
-                <ul class="activity-list">
-                  <li><span class="dot green"></span> Quiz "Équations du 1er degré" terminé</li>
-                  <li><span class="dot blue"></span> Cours "PGCD" consulté</li>
-                  <li><span class="dot gold"></span> Combo atteint : x5</li>
-                  <li><span class="dot purple"></span> Nouveau niveau : Lycée / Seconde</li>
-                </ul>
+                <ul class="activity-list" id="activityList"></ul>
               </div>
             </div>
 
             <div class="owl-panel">
               <div class="owl-card">
-                <div class="owl-mascot">
-                  <div class="owl-head">
-                    <div class="owl-ear left"></div>
-                    <div class="owl-ear right"></div>
-                    <div class="owl-face">
-                      <div class="owl-eye left">
-                        <div class="pupil"></div>
-                      </div>
-                      <div class="owl-eye right">
-                        <div class="pupil"></div>
-                      </div>
-                      <div class="owl-beak"></div>
-                    </div>
-                  </div>
-                  <div class="owl-body">
-                    <div class="owl-body-inner"></div>
-                  </div>
-                  <div class="owl-wing left"></div>
-                  <div class="owl-wing right"></div>
+                <div class="locky-fox">
+                  <img src="assets/locky.png" alt="Locky" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🦊',className:'fox-emoji'}))" />
                 </div>
-
                 <div class="owl-message">
                   <div class="text-xs uppercase tracking-[0.18em] text-sky-400">Mascotte</div>
-                  <h3 class="text-2xl font-black text-white mt-3">Hibou Locky</h3>
-                  <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-                    “Continue tes entraînements, la constance fait gagner les meilleurs scores.”
-                  </p>
+                  <h3 class="text-2xl font-black text-white mt-3">Locky</h3>
+                  <p class="mt-2 text-sm text-slate-300 leading-relaxed" id="lockyMsg">“Continue tes entraînements, la constance fait gagner les meilleurs scores.”</p>
                 </div>
-
                 <div class="mini-score">
-                  <div class="mini-score-label">Niveau actuel</div>
-                  <div class="mini-score-value">Lycée • Seconde</div>
+                  <div class="mini-score-label">Niveau de Locky</div>
+                  <div class="mini-score-value" id="lockyNiveau">Niveau 1 • visiteur</div>
                 </div>
               </div>
             </div>
@@ -415,152 +377,219 @@
         </div>
       </section>
 
-      <section id="auth" class="py-20 border-t border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="classement" class="py-20 border-t border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center mb-10">
-            <div class="section-title">Compte utilisateur</div>
-            <h2 class="mt-3 text-3xl sm:text-4xl font-black text-white">Connexion & inscription</h2>
+            <div class="section-title">Compétition</div>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-black text-white">Classement des joueurs</h2>
+            <p class="mt-3 text-slate-400">Les mêmes points de rang (RP) que dans l'application, mis à jour en direct.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <select id="classFiltre" class="champ"><option value="">Toutes les classes</option></select>
+            <div class="flex items-center gap-3 text-xs text-slate-400">
+              <span id="classStatut"></span>
+              <button id="classActualiser" type="button" class="bouton-mini">↻ Actualiser</button>
+            </div>
+          </div>
+          <div id="classPodium" class="podium"></div>
+          <div id="classInfo" class="class-info"></div>
+          <div id="classListe" class="clas-liste"></div>
+        </div>
+      </section>
+
+      <section id="rangs" class="py-20 bg-slate-950 border-y border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-10">
+            <div class="section-title">Progression</div>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-black text-white">Les 51 rangs</h2>
+            <p class="mt-3 text-slate-400">De Bronze I à Leadership. Chaque rang demande 10 RP, plus 5 % à chaque nouvelle couleur.</p>
+          </div>
+          <div id="rangOnglets" class="onglets-rang"></div>
+          <div id="rangGrille" class="grille-rang"></div>
+
+          <div class="calc-rp">
+            <div class="section-title mb-4">Calculateur de points</div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <label class="etiquette">Mes RP actuels
+                <input id="rpActuels" type="number" min="0" value="0" class="champ" />
+              </label>
+              <label class="etiquette">Rang visé
+                <select id="rpCible" class="champ"></select>
+              </label>
+            </div>
+            <div id="rpResultat" class="mt-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="outils" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-10">
+            <div class="section-title">Boîte à outils</div>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-black text-white">Calculatrice &amp; convertisseur</h2>
+            <p class="mt-3 text-slate-400">La même calculatrice scientifique que dans l'application (interdite pendant les défis de calcul mental).</p>
+          </div>
+          <div id="calculatrice" class="calc-boite" tabindex="0">
+            <div class="calc-entete">
+              <div class="calc-onglets">
+                <button type="button" class="actif" data-calc-onglet="calcBase">Base</button>
+                <button type="button" data-calc-onglet="calcFonctions">Fonctions</button>
+                <button type="button" data-calc-onglet="calcConv">Convertir</button>
+                <button type="button" data-calc-onglet="calcHisto">Historique</button>
+              </div>
+              <button id="calcMode" type="button" class="bouton-mini">DEG</button>
+            </div>
+            <div class="calc-ecran">
+              <div class="calc-indic"><span id="calcMem">&nbsp;</span><span id="calcAns">Ans = 0</span></div>
+              <div id="calcExpr" class="calc-expr"></div>
+              <div id="calcRes" class="calc-res">0</div>
+            </div>
+            <div id="calcBase" class="calc-panneau actif calc-grille"></div>
+            <div id="calcFonctions" class="calc-panneau"></div>
+            <div id="calcConv" class="calc-panneau">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <label class="etiquette">Grandeur<select id="convCat" class="champ"></select></label>
+                <label class="etiquette">Valeur (vide = dernier résultat)<input id="convValeur" type="text" inputmode="decimal" class="champ" placeholder="ex : 12,5" /></label>
+                <label class="etiquette">De<select id="convDe" class="champ"></select></label>
+                <label class="etiquette">Vers<select id="convVers" class="champ"></select></label>
+              </div>
+              <div id="convSortie" class="conv-sortie">0</div>
+            </div>
+            <div id="calcHisto" class="calc-panneau"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="auth" class="py-20 border-t border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-10">
+            <div class="section-title">Compte lié à l'appli</div>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-black text-white">Connexion &amp; inscription</h2>
+            <p class="mt-3 text-slate-400">C'est le même compte que dans Math Quiz Comores : ton rang, tes points et tes badges te suivent sur le site.</p>
           </div>
 
-          <div class="grid grid-cols-1 xl:grid-cols-[1.1fr_0.9fr] gap-8">
-            <div class="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-soft">
-              <div class="flex gap-3 mb-6">
-                <button id="showLoginTab" class="tab-btn active flex-1 rounded-xl px-4 py-3 font-bold">Connexion</button>
-                <button id="showRegisterTab" class="tab-btn flex-1 rounded-xl px-4 py-3 font-bold">Inscription</button>
+          <div class="grid lg:grid-cols-[1fr_1.1fr] gap-8 items-start">
+            <div>
+              <div id="authVisiteur" class="auth-carte">
+                <div class="flex gap-2 mb-6">
+                  <button id="showLoginTab" type="button" class="auth-tab active">Connexion</button>
+                  <button id="showRegisterTab" type="button" class="auth-tab">Inscription</button>
+                </div>
+
+                <div id="loginFormBox">
+                  <form id="loginForm" class="space-y-4" autocomplete="on">
+                    <p class="text-xs text-slate-400">Pour ta sécurité, la connexion demande les mêmes informations que dans l'appli.</p>
+                    <label class="etiquette">Nom<input id="loginNom" type="text" class="champ" placeholder="Ton nom" autocomplete="name" /></label>
+                    <label class="etiquette">Identifiant<input id="loginId" type="text" class="champ" placeholder="ex : id123456" autocomplete="username" /></label>
+                    <label class="etiquette">E-mail<input id="loginEmail" type="email" class="champ" placeholder="ton@email.com" autocomplete="email" /></label>
+                    <label class="etiquette">Île<select id="loginIle" class="champ"></select></label>
+                    <label class="etiquette">Mot de passe<input id="loginPassword" type="password" class="champ" placeholder="Ton mot de passe" autocomplete="current-password" /></label>
+                    <button type="submit" class="bouton-neon w-full">Se connecter</button>
+                  </form>
+                </div>
+
+                <div id="registerFormBox" class="hidden">
+                  <form id="registerForm" class="space-y-4" autocomplete="on">
+                    <label class="etiquette">Nom<input id="regNom" type="text" class="champ" placeholder="Ton nom" autocomplete="name" /></label>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                      <label class="etiquette">Île<select id="regIle" class="champ"></select></label>
+                      <label class="etiquette">E-mail<input id="regEmail" type="email" class="champ" placeholder="ton@email.com" autocomplete="email" /></label>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                      <label class="etiquette">Mot de passe<input id="regPassword" type="password" class="champ" placeholder="6 caractères minimum" autocomplete="new-password" /></label>
+                      <label class="etiquette">Confirmer<input id="regPassword2" type="password" class="champ" placeholder="Répète le mot de passe" autocomplete="new-password" /></label>
+                    </div>
+                    <button type="submit" class="bouton-neon w-full">Créer mon compte</button>
+                  </form>
+                </div>
+                <p id="authMessage" class="msg-form"></p>
               </div>
 
-              <div id="loginFormBox">
-                <form id="loginForm" class="space-y-4">
-                  <div>
-                    <label class="block text-xs uppercase tracking-[0.18em] text-slate-300 mb-2">Pseudo</label>
-                    <input type="text" id="loginPseudo" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-4 py-3 focus:border-sky-500 outline-none" placeholder="Votre pseudo" required />
-                  </div>
-
-                  <div>
-                    <label class="block text-xs uppercase tracking-[0.18em] text-slate-300 mb-2">Mot de passe</label>
-                    <input type="password" id="loginPassword" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-4 py-3 focus:border-sky-500 outline-none" placeholder="Votre mot de passe" required />
-                  </div>
-
-                  <button type="submit" class="w-full px-6 py-3 rounded-xl font-bold bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950">
-                    Se connecter
-                  </button>
+              <div id="verifPanel" class="auth-carte hidden">
+                <div class="section-title mb-3">Vérification de l'e-mail</div>
+                <p class="text-sm text-slate-300 mb-4">Entre le code à 6 chiffres reçu par e-mail.</p>
+                <form id="verifForm" class="space-y-4">
+                  <input id="verifCode" type="text" inputmode="numeric" maxlength="6" class="champ code-champ" placeholder="000000" />
+                  <button type="submit" class="bouton-neon w-full">Valider</button>
                 </form>
-              </div>
-
-              <div id="registerFormBox" class="hidden">
-                <form id="registerForm" class="space-y-4">
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label class="block text-xs uppercase tracking-[0.18em] text-slate-300 mb-2">Pseudo</label>
-                      <input type="text" id="regPseudo" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-4 py-3 focus:border-sky-500 outline-none" placeholder="Choisir un pseudo" required />
-                    </div>
-
-                    <div>
-                      <label class="block text-xs uppercase tracking-[0.18em] text-slate-300 mb-2">Mot de passe</label>
-                      <input type="password" id="regPassword" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-4 py-3 focus:border-sky-500 outline-none" placeholder="Mot de passe" required />
-                    </div>
-                  </div>
-
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label class="block text-xs uppercase tracking-[0.18em] text-slate-300 mb-2">Âge</label>
-                      <input type="number" id="regAge" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-4 py-3 focus:border-sky-500 outline-none" min="8" max="80" placeholder="Ex: 16" required />
-                    </div>
-
-                    <div>
-                      <label class="block text-xs uppercase tracking-[0.18em] text-slate-300 mb-2">Classe réelle</label>
-                      <select id="regClass" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-4 py-3 focus:border-sky-500 outline-none" required>
-                        <option value="">Choisir</option>
-                        <option value="6e">6e</option>
-                        <option value="5e">5e</option>
-                        <option value="4e">4e</option>
-                        <option value="3e">3e</option>
-                        <option value="Seconde">Seconde</option>
-                        <option value="Première">Première</option>
-                        <option value="Terminale">Terminale</option>
-                        <option value="L1">L1</option>
-                        <option value="L2">L2</option>
-                        <option value="L3">L3</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label class="block text-xs uppercase tracking-[0.18em] text-slate-300 mb-2">Sexe</label>
-                      <select id="regSex" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-4 py-3 focus:border-sky-500 outline-none" required>
-                        <option value="">Choisir</option>
-                        <option value="Homme">Homme</option>
-                        <option value="Femme">Femme</option>
-                        <option value="Autre">Autre</option>
-                        <option value="Je préfère ne pas dire">Je préfère ne pas dire</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label class="block text-xs uppercase tracking-[0.18em] text-slate-300 mb-2">Où avez-vous entendu parler de Omnimath ?</label>
-                      <select id="regSource" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-4 py-3 focus:border-sky-500 outline-none" required>
-                        <option value="">Choisir</option>
-                        <option value="Google">Google</option>
-                        <option value="YouTube">YouTube</option>
-                        <option value="Facebook">Facebook</option>
-                        <option value="Ami">Ami</option>
-                        <option value="Autre">Autre</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <button type="submit" class="w-full px-6 py-3 rounded-xl font-bold bg-gradient-to-r from-emerald-400 to-sky-400 text-slate-950">
-                    S'enregistrer
-                  </button>
-                </form>
+                <div class="flex justify-between mt-4 text-xs">
+                  <button id="verifRenvoi" type="button" class="lien">Renvoyer le code</button>
+                  <button id="verifAnnuler" type="button" class="lien">Annuler</button>
+                </div>
+                <p id="verifMessage" class="msg-form"></p>
               </div>
             </div>
 
-            <div id="userProfilePanel" class="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-soft hidden">
-              <div class="flex items-center justify-between gap-4">
-                <div>
-                  <div class="text-xs uppercase tracking-[0.18em] text-sky-400">Profil</div>
-                  <h3 id="profilePseudo" class="text-2xl font-black text-white mt-2">Pseudo</h3>
+            <div id="userProfilePanel" class="auth-carte profil hidden">
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="min-w-0">
+                  <div class="section-title">Profil</div>
+                  <h3 id="profilePseudo" class="text-2xl font-black text-white truncate">—</h3>
+                  <div class="text-xs text-slate-400 mt-1">Identifiant : <b id="profileId" class="font-mono text-sky-300">—</b>
+                    <button id="copierIdBtn" type="button" class="lien ml-1">copier</button></div>
                 </div>
-                <button id="logoutBtn" class="px-4 py-2 rounded-xl border border-slate-700 bg-slate-950 text-slate-200">Déconnexion</button>
+                <button id="logoutBtn" type="button" class="bouton-mini danger">Déconnexion</button>
               </div>
 
-              <div class="mt-6 space-y-4">
-                <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <div class="text-xs uppercase tracking-[0.18em] text-slate-400">Niveau</div>
-                  <div id="profileLevel" class="text-3xl font-black text-emerald-400 mt-2">Niveau 1</div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                  <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                    <div class="text-xs uppercase tracking-[0.18em] text-slate-400">XP</div>
-                    <div id="profileXp" class="text-xl font-black text-sky-400 mt-2">0</div>
-                  </div>
-
-                  <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                    <div class="text-xs uppercase tracking-[0.18em] text-slate-400">Meilleur score</div>
-                    <div id="profileBest" class="text-xl font-black text-emerald-400 mt-2">0%</div>
-                  </div>
-                </div>
-
-                <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <div class="text-xs uppercase tracking-[0.18em] text-slate-400">Informations</div>
-                  <div class="mt-3 text-sm text-slate-300 space-y-1">
-                    <div>Âge : <span id="profileAge">-</span></div>
-                    <div>Classe : <span id="profileClass">-</span></div>
-                    <div>Sexe : <span id="profileSex">-</span></div>
-                    <div>Source : <span id="profileSource">-</span></div>
-                  </div>
-                </div>
-
-                <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <div class="text-xs uppercase tracking-[0.18em] text-slate-400">Notification</div>
-                  <button id="notifyBtn" class="mt-3 w-full px-4 py-2 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300 font-bold">
-                    Autoriser les rappels
-                  </button>
+              <div class="profil-rang">
+                <div id="profileBadge" class="profil-badge"></div>
+                <div class="min-w-0 flex-1">
+                  <div id="profileRang" class="profil-rang-nom">—</div>
+                  <div id="profileRangTitre" class="text-xs uppercase tracking-[0.2em] text-amber-400"></div>
+                  <div id="profileRangJauge"></div>
+                  <div class="flex justify-between text-xs text-slate-300"><span id="profileRangPts"></span><span id="profileRangSuite"></span></div>
                 </div>
               </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
+                <div class="mini-kpi"><b id="profileNivProfil">1</b><span>niveau</span></div>
+                <div class="mini-kpi"><b id="profileXpApp">0</b><span>XP appli</span></div>
+                <div class="mini-kpi"><b id="profileSerie">0 j</b><span>série</span></div>
+                <div class="mini-kpi"><b id="profilePrecision">—</b><span>précision</span></div>
+              </div>
+
+              <div class="text-xs text-emerald-400 uppercase tracking-[0.18em] mb-2">Points forts</div>
+              <div id="profileForts" class="chips mb-4"></div>
+              <div class="text-xs text-rose-400 uppercase tracking-[0.18em] mb-2" style="color:#ff3b5c">Points faibles</div>
+              <div id="profileFaibles" class="chips mb-5"></div>
+
+              <div class="grid grid-cols-3 gap-3 mb-5">
+                <div class="mini-kpi"><b id="profileLevel">Niveau 1</b><span>quiz du site</span></div>
+                <div class="mini-kpi"><b id="profileXp">0</b><span>XP du site</span></div>
+                <div class="mini-kpi"><b id="profileBest">0 %</b><span>meilleur score</span></div>
+              </div>
+
+              <div class="text-xs text-slate-400 mb-4">
+                E-mail : <span id="profileEmail">—</span> <span id="profileEmailEtat" class="pastille-etat"></span> · Île : <span id="profileIle">—</span><br />
+                Parties : <span id="profileParties">0</span> · <span id="profileSync"></span>
+              </div>
+
+              <div class="flex flex-wrap gap-3 mb-5">
+                <button id="actualiserBtn" type="button" class="bouton-mini">↻ Actualiser</button>
+                <button id="notifyBtn" type="button" class="bouton-mini">🔔 Autoriser les rappels</button>
+              </div>
+
+              <details class="reglages">
+                <summary>Réglages du compte</summary>
+                <form id="mdpForm" class="reglage-bloc">
+                  <div class="reglage-titre">Changer le mot de passe</div>
+                  <input id="mdpAncien" type="password" class="champ" placeholder="Mot de passe actuel" autocomplete="current-password" />
+                  <input id="mdpNouveau" type="password" class="champ" placeholder="Nouveau mot de passe" autocomplete="new-password" />
+                  <input id="mdpNouveau2" type="password" class="champ" placeholder="Confirmer le nouveau mot de passe" autocomplete="new-password" />
+                  <button type="submit" class="bouton-mini">Enregistrer</button><span id="mdpMessage" class="msg-form"></span>
+                </form>
+                <form id="emailForm" class="reglage-bloc">
+                  <div class="reglage-titre">Changer l'e-mail</div>
+                  <input id="emailNouveau" type="email" class="champ" placeholder="Nouvelle adresse e-mail" />
+                  <input id="emailMdp" type="password" class="champ" placeholder="Mot de passe actuel" autocomplete="current-password" />
+                  <button type="submit" class="bouton-mini">Enregistrer</button><span id="emailMessage" class="msg-form"></span>
+                </form>
+                <form id="ileForm" class="reglage-bloc">
+                  <div class="reglage-titre">Changer l'île</div>
+                  <select id="ileNouvelle" class="champ"></select>
+                  <button type="submit" class="bouton-mini">Enregistrer</button><span id="ileMessage" class="msg-form"></span>
+                </form>
+              </details>
             </div>
           </div>
         </div>
@@ -738,26 +767,14 @@
                 </div>
               </div>
 
-              <form action="mailto:Omnimath.dev@gmail.com" method="post" enctype="text/plain" class="space-y-4">
-                <div>
-                  <label class="block text-xs uppercase tracking-[0.18em] text-slate-300 mb-2">Nom</label>
-                  <input type="text" name="nom" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-4 py-3 focus:border-sky-500 outline-none" placeholder="Votre nom" />
-                </div>
-
-                <div>
-                  <label class="block text-xs uppercase tracking-[0.18em] text-slate-300 mb-2">Email</label>
-                  <input type="email" name="email" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-4 py-3 focus:border-sky-500 outline-none" placeholder="votre@email.com" />
-                </div>
-
-                <div>
-                  <label class="block text-xs uppercase tracking-[0.18em] text-slate-300 mb-2">Message</label>
-                  <textarea name="message" rows="5" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-4 py-3 focus:border-sky-500 outline-none" placeholder="Partagez votre avis, suggestion ou demande..."></textarea>
-                </div>
-
-                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950">
-                  Envoyer le message
-                </button>
-              </form>
+              <form id="avisForm" class="space-y-4" novalidate>
+              <label class="etiquette">Nom<input type="text" name="nom" class="champ" placeholder="Votre nom" /></label>
+              <label class="etiquette">E-mail<input type="email" name="email" class="champ" placeholder="votre@email.com" /></label>
+              <label class="etiquette">Message<textarea name="message" rows="5" class="champ" placeholder="Partagez votre avis, suggestion ou demande..."></textarea></label>
+              <input type="text" name="site_web" tabindex="-1" autocomplete="off" class="piege" aria-hidden="true" />
+              <button type="submit" class="bouton-neon w-full">Envoyer le message</button>
+              <p id="avisEtat" class="msg-form"></p>
+            </form>
             </div>
           </div>
         </div>
@@ -792,6 +809,15 @@
       </div>
     </div>
 
+    <script src="config.js" defer></script>
+    <script src="api.js" defer></script>
+    <script src="rangs.js" defer></script>
+    <script src="outils.js" defer></script>
+    <script src="classement.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="compte.js" defer></script>
+    <script src="avis.js" defer></script>
+    <script src="interface.js" defer></script>
+    <script src="demarrage.js" defer></script>
   </body>
 </html>
