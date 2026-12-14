@@ -1,1231 +1,581 @@
-const levelsData = {
-  college: {
-    label: "Collège",
-    classes: ["6e", "5e", "4e", "3e"],
-    courses: [
-      {
-        id: "arith-college",
-        title: "Arithmétique & PGCD",
-        subtitle: "Divisibilité, nombres premiers, multiples, PGCD",
-        count: "12 exercices",
-        description: "Ce chapitre permet de maîtriser les nombres entiers, les diviseurs, les multiples et le calcul du PGCD.",
-        content: `
-          <h4 class="text-lg font-bold text-white">1. Divisibilité</h4>
-          <p>Un nombre entier a est divisible par b si le reste de la division euclidienne de a par b est nul.</p>
-          <p class="mt-2">Exemple : 24 est divisible par 6, car 24 ÷ 6 = 4.</p>
+/* Omnimath.dev — site communautaire connecté au serveur Math Quiz Comores.
+   Aucun quiz ni cours ici : connexion, statistiques des joueurs, défis en ligne, classement, aide. */
+"use strict";
 
-          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4 my-4">
-            <p class="text-xs uppercase tracking-[0.18em] text-sky-400 mb-2">Exemple</p>
-            <p class="font-mono text-sky-300">24 = 6 × 4</p>
-          </div>
+const API = window.OMNIMATH_API || "https://fazadnassur.pythonanywhere.com";
+const NIVEAUX = ["CP", "CE1", "CE2", "CM1", "CM2", "6ème", "5ème", "4ème", "3ème", "2nde", "1ère", "Terminale", "1ère année", "2ème année", "3ème année"];
+const CATEGORIES = ["Primaire", "Collège", "Lycée", "MPC"];
+const CLE = "omnimath_jeton";
 
-          <h4 class="text-lg font-bold text-white mt-4">2. PGCD</h4>
-          <p>Le PGCD de deux entiers est le plus grand entier qui divise les deux nombres.</p>
-          <p class="mt-2">Exemple : PGCD(24, 36) = 12.</p>
+const $ = (id) => document.getElementById(id);
+const etat = { jeton: "", compte: null, invitations: [], vus: new Set(), minuteurs: [], tempJeton: "", tempEmail: "" };
 
-          <h4 class="text-lg font-bold text-white mt-4">3. Règle clé</h4>
-          <p>On recherche les facteurs communs avec leur plus petite puissance pour obtenir le PGCD.</p>
-        `
-      },
-      {
-        id: "eq-college",
-        title: "Équations du 1er degré",
-        subtitle: "Résolution d’équations simples",
-        count: "15 exercices",
-        description: "Ce chapitre traite de la résolution d’équations comportant une inconnue, avec manipulation des égalités.",
-        content: `
-          <h4 class="text-lg font-bold text-white">1. Principe</h4>
-          <p>Pour résoudre une équation, on isole l’inconnue en appliquant les mêmes opérations de part et d’autre du signe égal.</p>
-
-          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4 my-4">
-            <p class="text-xs uppercase tracking-[0.18em] text-sky-400 mb-2">Exemple</p>
-            <p class="font-mono text-sky-300">2x + 5 = 15</p>
-            <p class="font-mono text-sky-300 mt-2">2x = 10</p>
-            <p class="font-mono text-sky-300 mt-2">x = 5</p>
-          </div>
-
-          <h4 class="text-lg font-bold text-white mt-4">2. Règle importante</h4>
-          <p>On retranche ou ajoute le même nombre aux deux membres pour garder l’égalité.</p>
-        `
-      },
-      {
-        id: "pythagore-college",
-        title: "Pythagore & trigonométrie",
-        subtitle: "Triangles rectangles, côtés et angles",
-        count: "10 exercices",
-        description: "Gestion des triangles rectangles et découverte des relations métriques fondamentales.",
-        content: `
-          <h4 class="text-lg font-bold text-white">1. Théorème de Pythagore</h4>
-          <p>Dans un triangle rectangle, le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés.</p>
-          <p class="mt-2 font-mono text-emerald-300">AC² = AB² + BC²</p>
-
-          <h4 class="text-lg font-bold text-white mt-4">2. Trigonométrie</h4>
-          <p>Dans un triangle rectangle, on relie les côtés et les angles à travers le sinus, le cosinus et la tangente.</p>
-        `
-      }
-    ]
-  },
-
-  lycee: {
-    label: "Lycée",
-    classes: ["Seconde", "Première", "Terminale"],
-    courses: [
-      {
-        id: "second-degree-lycee",
-        title: "Second degré",
-        subtitle: "Discriminant, racines, factorisation",
-        count: "18 exercices",
-        description: "Étude des fonctions polynomiales du second degré, du discriminant et de leurs solutions.",
-        content: `
-          <h4 class="text-lg font-bold text-white">1. Forme générale</h4>
-          <p>On écrit une équation du second degré sous la forme ax² + bx + c = 0.</p>
-
-          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4 my-4">
-            <p class="text-xs uppercase tracking-[0.18em] text-sky-400 mb-2">Formule</p>
-            <p class="font-mono text-sky-300">Δ = b² - 4ac</p>
-          </div>
-
-          <h4 class="text-lg font-bold text-white mt-4">2. Signification</h4>
-          <p>Le discriminant permet de déterminer le nombre de solutions réelles.</p>
-        `
-      },
-      {
-        id: "fonctions-lycee",
-        title: "Fonctions",
-        subtitle: "Variations, limites et tableau de signes",
-        count: "16 exercices",
-        description: "Apprentissage des fonctions, des variations et des signes à partir d’un graphe ou d’une formule.",
-        content: `
-          <h4 class="text-lg font-bold text-white">1. Domaine de définition</h4>
-          <p>La fonction n’existe pas pour les valeurs qui rendent une expression non définie.</p>
-
-          <h4 class="text-lg font-bold text-white mt-4">2. Tableau de signes</h4>
-          <p>Il permet d’identifier les intervalles où la fonction est positive ou négative.</p>
-        `
-      },
-      {
-        id: "geom-lycee",
-        title: "Géométrie analytique",
-        subtitle: "Droites, vecteurs et coordonnées",
-        count: "14 exercices",
-        description: "Étude des droites dans le plan, des vecteurs et de leur relation avec les coordonnées.",
-        content: `
-          <h4 class="text-lg font-bold text-white">1. Vecteurs</h4>
-          <p>Un vecteur est défini par une direction, un sens et une norme.</p>
-
-          <h4 class="text-lg font-bold text-white mt-4">2. Droite</h4>
-          <p>Une droite dans le plan peut être représentée par une équation de type ax + by + c = 0.</p>
-        `
-      }
-    ]
-  },
-
-  universite: {
-    label: "Université",
-    classes: ["L1", "L2", "L3"],
-    courses: [
-      {
-        id: "analyse-univ",
-        title: "Analyse 1",
-        subtitle: "Limites, continuité et dérivabilité",
-        count: "22 exercices",
-        description: "Ce chapitre permet d’introduire les notions fondamentales du calcul différentiel et intégral.",
-        content: `
-          <h4 class="text-lg font-bold text-white">1. Limite</h4>
-          <p>Une limite décrit le comportement d’une fonction lorsque la variable se rapproche d’une valeur donnée.</p>
-
-          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4 my-4">
-            <p class="text-xs uppercase tracking-[0.18em] text-sky-400 mb-2">Formule</p>
-            <p class="font-mono text-sky-300">lim x→a f(x) = L</p>
-          </div>
-
-          <h4 class="text-lg font-bold text-white mt-4">2. Continuité</h4>
-          <p>Une fonction est continue en un point si sa limite coïncide avec sa valeur en ce point.</p>
-        `
-      },
-      {
-        id: "algebre-univ",
-        title: "Algèbre linéaire",
-        subtitle: "Espaces vectoriels et matrices",
-        count: "20 exercices",
-        description: "Étude des espaces vectoriels, des bases, des applications linéaires et des matrices.",
-        content: `
-          <h4 class="text-lg font-bold text-white">1. Espace vectoriel</h4>
-          <p>Un espace vectoriel est un ensemble sur lequel on peut additionner des vecteurs et multiplier par un scalaire.</p>
-
-          <h4 class="text-lg font-bold text-white mt-4">2. Base</h4>
-          <p>Une base permet de représenter tout vecteur de manière unique comme combinaison linéaire.</p>
-        `
-      },
-      {
-        id: "integration-univ",
-        title: "Intégration",
-        subtitle: "Primitives et calcul intégral",
-        count: "17 exercices",
-        description: "Calcul des intégrales et recherche de primitives dans les cas simples et usuels.",
-        content: `
-          <h4 class="text-lg font-bold text-white">1. Primitive</h4>
-          <p>Une primitive d’une fonction f est une fonction F telle que F’ = f.</p>
-
-          <h4 class="text-lg font-bold text-white mt-4">2. Intégrale</h4>
-          <p>L’intégrale d’une fonction sur un intervalle mesure l’aire sous la courbe sur ce domaine.</p>
-        `
-      }
-    ]
+/* ------------------------------------------------------------------ utilitaires */
+function h(tag, attrs, ...enfants) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
   }
-};
+  for (const e of enfants.flat()) if (e !== null && e !== undefined && e !== false) el.append(e.nodeType ? e : document.createTextNode(String(e)));
+  return el;
+}
+const vider = (el) => { while (el.firstChild) el.removeChild(el.firstChild); return el; };
+const nombre = (n) => (Number(n) || 0).toLocaleString("fr-FR");
+const initiales = (nom) => (String(nom || "?").trim().split(/\s+/).map((m) => m[0]).slice(0, 2).join("") || "?").toUpperCase();
 
-let currentLevel = "college";
-let currentClass = "6e";
-let currentUser = null;
-let selectedQuestionCount = 3;
-let quizQuestions = [];
-let quizIndex = 0;
-let score = 0;
-let combo = 0;
-let maxCombo = 0;
-
-function randomInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+function toast(texte, erreur) {
+  const t = h("div", { class: "toast" + (erreur ? " ko" : "") }, texte);
+  $("toasts").append(t);
+  setTimeout(() => t.remove(), 4200);
+}
+function msg(id, texte, bon) {
+  const el = $(id);
+  el.textContent = texte || "";
+  el.className = "msg" + (texte ? (bon ? " ok" : " ko") : "");
 }
 
-function shuffle(arr) {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+async function api(chemin, { methode = "GET", corps, jeton } = {}) {
+  const entetes = {};
+  const j = jeton !== undefined ? jeton : etat.jeton;
+  if (j) entetes.Authorization = "Bearer " + j;
+  if (corps) entetes["Content-Type"] = "application/json";
+  let rep;
+  try {
+    rep = await fetch(API + chemin, { method: methode, headers: entetes, body: corps ? JSON.stringify(corps) : undefined });
+  } catch (e) {
+    throw new Error("Impossible de joindre le serveur. Vérifie ta connexion Internet.");
   }
-  return copy;
+  let data = {};
+  try { data = await rep.json(); } catch (e) { /* réponse vide */ }
+  if (rep.status === 401 && etat.jeton && j === etat.jeton && !chemin.startsWith("/api/connexion")) {
+    deconnecter(true);
+    throw new Error("Ta session a expiré, reconnecte-toi.");
+  }
+  if (!rep.ok || data.status === "error") throw new Error(data.message || "Une erreur est survenue (" + rep.status + ").");
+  return data;
 }
 
-function pgcd(a, b) {
-  let x = Math.abs(a);
-  let y = Math.abs(b);
-
-  while (y !== 0) {
-    const r = x % y;
-    x = y;
-    y = r;
-  }
-
-  return x;
-}
-
-function buildQuestionSet(level, className, count) {
-  const questionTypes = {
-    college: {
-      "6e": ["c6_1", "c6_2", "c6_3", "c6_4", "c6_5"],
-      "5e": ["c5_1", "c5_2", "c5_3", "c5_4", "c5_5"],
-      "4e": ["c4_1", "c4_2", "c4_3", "c4_4", "c4_5"],
-      "3e": ["c3_1", "c3_2", "c3_3", "c3_4", "c3_5"]
-    },
-    lycee: {
-      Seconde: ["s1", "s2", "s3", "s4", "s5"],
-      Première: ["p1", "p2", "p3", "p4", "p5"],
-      Terminale: ["t1", "t2", "t3", "t4", "t5"]
-    },
-    universite: {
-      L1: ["u1_1", "u1_2", "u1_3", "u1_4", "u1_5"],
-      L2: ["u2_1", "u2_2", "u2_3", "u2_4", "u2_5"],
-      L3: ["u3_1", "u3_2", "u3_3", "u3_4", "u3_5"]
-    }
+function occupe(bouton, fonction) {
+  return async (...a) => {
+    if (bouton.disabled) return;
+    bouton.disabled = true;
+    try { await fonction(...a); } finally { bouton.disabled = false; }
   };
+}
 
-  const list = questionTypes[level][className] || questionTypes[level][Object.keys(questionTypes[level])[0]];
-  const result = [];
-
-  for (let i = 0; i < count; i++) {
-    const kind = list[randomInt(0, list.length - 1)];
-    let q = null;
-
-    if (level === "college" && className === "6e") {
-      if (kind === "c6_1") {
-        const a = randomInt(12, 72);
-        const b = randomInt(12, 90);
-        const g = pgcd(a, b);
-        q = {
-          question: `Quel est le plus grand diviseur commun de ${a} et ${b} ?`,
-          options: [g - 2, g - 1, g, g + 2],
-          correct: 2,
-          explanation: `Le PGCD est ${g}.`,
-          demonstration: `On factorise les nombres puis on garde les facteurs communs avec la plus petite puissance. Ici, le PGCD vaut ${g}.`
-        };
-      }
-
-      if (kind === "c6_2") {
-        const x = randomInt(2, 12);
-        const value = 2 * x + 5;
-        q = {
-          question: `Résoudre : 2x + 5 = ${value}`,
-          options: [x - 1, x, x + 1, x + 3],
-          correct: 1,
-          explanation: `x = ${x}.`,
-          demonstration: `2x + 5 = ${value} ⇒ 2x = ${value - 5} ⇒ x = ${x}.`
-        };
-      }
-
-      if (kind === "c6_3") {
-        const a = randomInt(3, 10);
-        const b = randomInt(4, 12);
-        const hyp = Math.round(Math.sqrt(a * a + b * b));
-        q = {
-          question: `Dans un triangle rectangle, les côtés de l'angle droit mesurent ${a} et ${b}. Quelle est la longueur de l'hypoténuse ?`,
-          options: [hyp - 1, hyp, hyp + 1, hyp + 3],
-          correct: 1,
-          explanation: `L'hypoténuse vaut ${hyp}.`,
-          demonstration: `D'après le théorème de Pythagore : ${a}² + ${b}² = ${a * a + b * b}. Donc l'hypoténuse vaut √(${a * a + b * b}) = ${hyp}.`
-        };
-      }
-
-      if (kind === "c6_4") {
-        const n = randomInt(2, 12);
-        q = {
-          question: `Quel est le résultat de ${n}² ?`,
-          options: [n * n - 1, n * n, n * n + 1, n * n + 4],
-          correct: 1,
-          explanation: `${n}² = ${n * n}.`,
-          demonstration: `Le carré d'un nombre se calcule en multipliant le nombre par lui-même : ${n} × ${n} = ${n * n}.`
-        };
-      }
-
-      if (kind === "c6_5") {
-        const a = randomInt(4, 12);
-        const b = randomInt(5, 18);
-        q = {
-          question: `Calculer : ${a} × ${b}`,
-          options: [a * b - 2, a * b, a * b + 4, a * b + 8],
-          correct: 1,
-          explanation: `${a} × ${b} = ${a * b}.`,
-          demonstration: `On multiplie ${a} par ${b}. Resultat : ${a * b}.`
-        };
-      }
-    }
-
-    if (level === "college" && className === "5e") {
-      if (kind === "c5_1") {
-        const a = randomInt(10, 80);
-        const b = randomInt(15, 90);
-        const g = pgcd(a, b);
-        q = {
-          question: `Quel est le PGCD de ${a} et ${b} ?`,
-          options: [g - 3, g - 1, g, g + 3],
-          correct: 2,
-          explanation: `Le PGCD vaut ${g}.`,
-          demonstration: `On prend les facteurs communs avec la plus petite puissance. Le résultat est ${g}.`
-        };
-      }
-
-      if (kind === "c5_2") {
-        const x = randomInt(3, 12);
-        const value = 3 * x - 7;
-        q = {
-          question: `Résoudre : 3x - 7 = ${value}`,
-          options: [x - 1, x, x + 1, x + 2],
-          correct: 1,
-          explanation: `x = ${x}.`,
-          demonstration: `3x - 7 = ${value} ⇒ 3x = ${value + 7} ⇒ x = ${x}.`
-        };
-      }
-
-      if (kind === "c5_3") {
-        const a = randomInt(3, 9);
-        const b = randomInt(4, 11);
-        const hyp = Math.round(Math.sqrt(a * a + b * b));
-        q = {
-          question: `Un triangle rectangle a des côtés ${a} et ${b}. Quelle est l'hypoténuse ?`,
-          options: [hyp - 1, hyp, hyp + 1, hyp + 3],
-          correct: 1,
-          explanation: `L’hypoténuse vaut ${hyp}.`,
-          demonstration: `Suivant Pythagore : ${a}² + ${b}² = ${a * a + b * b}, donc hypoténuse = √(${a * a + b * b}) = ${hyp}.`
-        };
-      }
-
-      if (kind === "c5_4") {
-        const start = randomInt(2, 10);
-        const nextValue = start * 8;
-        q = {
-          question: `Quelle est la prochaine valeur de la suite : ${start}, ${start * 2}, ${start * 4}, ... ?`,
-          options: [nextValue - 3, nextValue, nextValue + 2, start + 4],
-          correct: 1,
-          explanation: `La suite double à chaque fois.`,
-          demonstration: `On multiplie chaque terme par 2. Donc le suivant est ${start * 8}.`
-        };
-      }
-
-      if (kind === "c5_5") {
-        const a = randomInt(5, 20);
-        const b = randomInt(3, 10);
-        q = {
-          question: `Calculer : ${a} ÷ ${b}`,
-          options: [Math.floor(a / b) - 1, Math.floor(a / b), Math.floor(a / b) + 1, 0],
-          correct: 1,
-          explanation: `${a} ÷ ${b} = ${Math.floor(a / b)}.`,
-          demonstration: `On cherche combien de fois ${b} se trouve dans ${a}. C'est ${Math.floor(a / b)}.`
-        };
-      }
-    }
-
-    if (level === "college" && className === "4e") {
-      if (kind === "c4_1") {
-        const a = randomInt(3, 9);
-        const b = randomInt(2, 8);
-        const val = a * a + b * b;
-        q = {
-          question: `Quel est le résultat de ${a}² + ${b}² ?`,
-          options: [val - 1, val, val + 2, val + 5],
-          correct: 1,
-          explanation: `${a}² + ${b}² = ${val}.`,
-          demonstration: `${a}² = ${a * a} et ${b}² = ${b * b}. En additionnant, on a ${val}.`
-        };
-      }
-
-      if (kind === "c4_2") {
-        const c = randomInt(14, 50);
-        const x = (c - 8) / 4;
-        q = {
-          question: `Résoudre : 4x + 8 = ${c}`,
-          options: [x - 1, x, x + 1, x + 2],
-          correct: 1,
-          explanation: `x = ${x}.`,
-          demonstration: `4x = ${c - 8} ⇒ x = ${x}.`
-        };
-      }
-
-      if (kind === "c4_3") {
-        const a = randomInt(3, 10);
-        const b = randomInt(4, 12);
-        const hyp = Math.round(Math.sqrt(a * a + b * b));
-        q = {
-          question: `Les côtés de l'angle droit sont ${a} et ${b}. Quelle est l'hypoténuse ?`,
-          options: [hyp - 1, hyp, hyp + 1, hyp + 4],
-          correct: 1,
-          explanation: `L’hypoténuse vaut ${hyp}.`,
-          demonstration: `√(${a}² + ${b}²) = √(${a * a + b * b}) = ${hyp}.`
-        };
-      }
-
-      if (kind === "c4_4") {
-        const n = randomInt(10, 30);
-        q = {
-          question: `Quel est le double de ${n} ?`,
-          options: [n + 5, n * 2, n + 10, n * 3],
-          correct: 1,
-          explanation: `Le double de ${n} est ${n * 2}.`,
-          demonstration: `2 × ${n} = ${n * 2}.`
-        };
-      }
-
-      if (kind === "c4_5") {
-        const a = randomInt(8, 20);
-        const b = randomInt(2, 12);
-        q = {
-          question: `Quel est le résultat de ${a} + ${b} ?`,
-          options: [a + b - 1, a + b, a + b + 2, a + b + 5],
-          correct: 1,
-          explanation: `${a} + ${b} = ${a + b}.`,
-          demonstration: `On additionne : ${a} + ${b} = ${a + b}.`
-        };
-      }
-    }
-
-    if (level === "college" && className === "3e") {
-      if (kind === "c3_1") {
-        const a = randomInt(5, 15);
-        const b = randomInt(2, 10);
-        const val = a * a - b * b;
-        q = {
-          question: `Quelle est la valeur de ${a}² - ${b}² ?`,
-          options: [val - 2, val, val + 2, val + 5],
-          correct: 1,
-          explanation: `${a}² - ${b}² = ${val}.`,
-          demonstration: `${a}² = ${a * a} et ${b}² = ${b * b}. Donc ${a * a} - ${b * b} = ${val}.`
-        };
-      }
-
-      if (kind === "c3_2") {
-        const x = randomInt(3, 12);
-        const value = x / 3 + 5;
-        q = {
-          question: `Résoudre : x/3 + 5 = ${value}`,
-          options: [x - 2, x, x + 2, x + 5],
-          correct: 1,
-          explanation: `x = ${x}.`,
-          demonstration: `x/3 = ${value - 5} ⇒ x = ${x}.`
-        };
-      }
-
-      if (kind === "c3_3") {
-        const opp = randomInt(3, 12);
-        const hyp = randomInt(opp + 2, opp + 12);
-        q = {
-          question: `Dans un triangle rectangle, le côté opposé vaut ${opp} et l’hypoténuse vaut ${hyp}. Que vaut sin(θ) ?`,
-          options: [opp / hyp, hyp / opp, opp + hyp, opp - hyp],
-          correct: 0,
-          explanation: `sin(θ) = côté opposé / hypoténuse = ${opp / hyp}.`,
-          demonstration: `sin(θ) = ${opp} / ${hyp}.`
-        };
-      }
-
-      if (kind === "c3_4") {
-        const c = randomInt(4, 12);
-        q = {
-          question: `Le périmètre d’un carré de côté ${c} est :`,
-          options: [2 * c, 3 * c, 4 * c, 5 * c],
-          correct: 2,
-          explanation: `Périmètre = 4 × côté = ${4 * c}.`,
-          demonstration: `Le carré a 4 côtés égaux : ${c} + ${c} + ${c} + ${c} = ${4 * c}.`
-        };
-      }
-
-      if (kind === "c3_5") {
-        const a = randomInt(7, 18);
-        const b = randomInt(2, 9);
-        q = {
-          question: `Quel est le quotient de ${a} par ${b} ?`,
-          options: [Math.floor(a / b) - 1, Math.floor(a / b), Math.floor(a / b) + 1, a * b],
-          correct: 1,
-          explanation: `${a} ÷ ${b} = ${Math.floor(a / b)}.`,
-          demonstration: `On cherche combien de fois ${b} est contenu dans ${a}.`
-        };
-      }
-    }
-
-    if (level === "lycee" && className === "Seconde") {
-      if (kind === "s1") {
-        const a = randomInt(2, 10);
-        const b = randomInt(2, 10);
-        const c = randomInt(1, 12);
-        const delta = b * b - 4 * a * c;
-        q = {
-          question: `Calcule le discriminant de l’équation ${a}x² + ${b}x + ${c} = 0.`,
-          options: [delta - 1, delta, delta + 1, delta + 3],
-          correct: 1,
-          explanation: `Δ = ${delta}.`,
-          demonstration: `Δ = b² - 4ac = ${b}² - 4 × ${a} × ${c} = ${delta}.`
-        };
-      }
-
-      if (kind === "s2") {
-        const a = randomInt(2, 8);
-        const b = randomInt(3, 12);
-        const c = randomInt(1, 9);
-        const delta = b * b - 4 * a * c;
-        q = {
-          question: `Une équation a Δ = ${delta}. Combien de racines réelles a-t-elle ?`,
-          options: ["2", "1", "0", "3"],
-          correct: 0,
-          explanation: `Comme Δ > 0, elle a 2 racines réelles.`,
-          demonstration: `Quand Δ > 0, la parabole coupe l’axe des abscisses en 2 points.`
-        };
-      }
-
-      if (kind === "s3") {
-        q = {
-          question: "Que vaut la dérivée de x² ?",
-          options: ["x", "2x", "x²", "2"],
-          correct: 1,
-          explanation: "La dérivée est 2x.",
-          demonstration: `(x^2)' = 2x.`
-        };
-      }
-
-      if (kind === "s4") {
-        const a = randomInt(2, 7);
-        const b = randomInt(1, 8);
-        q = {
-          question: `Quelle est la nature de la fonction f(x) = ${a}x² + ${b} ?`,
-          options: ["affine", "linéaire", "quadratique", "constante"],
-          correct: 2,
-          explanation: `C’est une fonction quadratique.`,
-          demonstration: `Une fonction quadratique a la forme ax² + bx + c.`
-        };
-      }
-
-      if (kind === "s5") {
-        const b = randomInt(1, 9);
-        const delta = b * b - 4;
-        q = {
-          question: `Le discriminant de x² + ${b}x + 1 = 0 vaut :`,
-          options: [delta - 1, delta, delta + 2, delta + 5],
-          correct: 1,
-          explanation: `Δ = ${delta}.`,
-          demonstration: `Δ = b² - 4ac = ${b}² - 4 × 1 × 1 = ${delta}.`
-        };
-      }
-    }
-
-    if (level === "lycee" && className === "Première") {
-      if (kind === "p1") {
-        q = {
-          question: "Le tableau de signes sert à :",
-          options: [
-            "déterminer le signe d’une expression",
-            "calculer une somme",
-            "tracer un cercle",
-            "résoudre une équation de droite"
-          ],
-          correct: 0,
-          explanation: "Il sert à déterminer le signe d’une expression.",
-          demonstration: "On étudie le signe des facteurs pour savoir si l’expression est positive ou négative."
-        };
-      }
-
-      if (kind === "p2") {
-        const a = randomInt(2, 9);
-        q = {
-          question: `Quelle est la dérivée de ${a}x² ?`,
-          options: [`${2 * a}x`, `${a}x`, `${2 * a}`, `${a}x²`],
-          correct: 0,
-          explanation: `La dérivée est ${2 * a}x.`,
-          demonstration: `On applique la règle (k x²)' = 2k x.`
-        };
-      }
-
-      if (kind === "p3") {
-        q = {
-          question: "Une fonction affine a la forme :",
-          options: ["ax + b", "ax² + bx + c", "a/x", "x³"],
-          correct: 0,
-          explanation: "La forme est ax + b.",
-          demonstration: "La représentation graphique est une droite."
-        };
-      }
-
-      if (kind === "p4") {
-        const b = randomInt(4, 14);
-        const x = (b + 3) / 2;
-        q = {
-          question: `Résoudre : 2x - 3 = ${b}`,
-          options: [x - 1, x, x + 2, x + 4],
-          correct: 1,
-          explanation: `x = ${x}.`,
-          demonstration: `2x = ${b + 3} ⇒ x = ${x}.`
-        };
-      }
-
-      if (kind === "p5") {
-        const a = randomInt(2, 8);
-        q = {
-          question: `Le produit (${a} + x)(${a} - x) est égal à :`,
-          options: [`${a * a} - x²`, `${a * a} + x²`, `${a * a} - 2ax`, `${a * a} + 2ax`],
-          correct: 0,
-          explanation: `Le résultat est ${a * a} - x².`,
-          demonstration: `(a + x)(a - x) = a² - x².`
-        };
-      }
-    }
-
-    if (level === "lycee" && className === "Terminale") {
-      if (kind === "t1") {
-        q = {
-          question: "La limite de 1/x quand x tend vers +∞ est :",
-          options: ["0", "1", "+∞", "-∞"],
-          correct: 0,
-          explanation: "La limite vaut 0.",
-          demonstration: "Quand x devient grand, 1/x devient très petit."
-        };
-      }
-
-      if (kind === "t2") {
-        q = {
-          question: "La dérivée de sin(x) est :",
-          options: ["cos(x)", "sin(x)", "-cos(x)", "-sin(x)"],
-          correct: 0,
-          explanation: "La dérivée de sin(x) est cos(x).",
-          demonstration: "(sin x)' = cos x."
-        };
-      }
-
-      if (kind === "t3") {
-        const m = randomInt(2, 6);
-        const p = randomInt(1, 8);
-        q = {
-          question: `L’équation d’une droite de coefficient directeur ${m} et d’ordonnée à l’origine ${p} est :`,
-          options: [`y = ${m}x + ${p}`, `y = ${p}x + ${m}`, `y = ${m}x - ${p}`, `y = x + ${m + p}`],
-          correct: 0,
-          explanation: `La bonne équation est y = ${m}x + ${p}.`,
-          demonstration: `On utilise la forme y = mx + p.`
-        };
-      }
-
-      if (kind === "t4") {
-        const a = randomInt(2, 8);
-        q = {
-          question: `La primitive de ${a}x² est :`,
-          options: [`${a / 3}x³`, `${a}x³`, `${a}x`, `${a + 1}x³`],
-          correct: 0,
-          explanation: `La primitive est ${a / 3}x³.`,
-          demonstration: `La dérivée de ${a / 3}x³ est ${a}x².`
-        };
-      }
-
-      if (kind === "t5") {
-        q = {
-          question: "La limite de sin(x)/x quand x tend vers 0 vaut :",
-          options: ["0", "1", "+∞", "x"],
-          correct: 1,
-          explanation: "La limite vaut 1.",
-          demonstration: "C’est une limite fondamentale du calcul différentiel."
-        };
-      }
-    }
-
-    if (level === "universite" && className === "L1") {
-      if (kind === "u1_1") {
-        const n = randomInt(2, 9);
-        q = {
-          question: `La dérivée de x^${n} est :`,
-          options: [`${n}x^${n - 1}`, `x^${n - 1}`, `${n}x`, `${n - 1}x^${n}`],
-          correct: 0,
-          explanation: `La dérivée est ${n}x^${n - 1}.`,
-          demonstration: `(x^n)' = n x^(n-1).`
-        };
-      }
-
-      if (kind === "u1_2") {
-        const a = randomInt(2, 8);
-        q = {
-          question: `La primitive de ${a}x est :`,
-          options: [`${a / 2}x²`, `${a}x²`, `${a}x`, `${a + 1}x²`],
-          correct: 0,
-          explanation: `La primitive est ${a / 2}x².`,
-          demonstration: `La dérivée de ${a / 2}x² est ${a}x.`
-        };
-      }
-
-      if (kind === "u1_3") {
-        q = {
-          question: "Le produit scalaire de deux vecteurs est :",
-          options: ["un scalaire", "un vecteur", "une matrice", "une droite"],
-          correct: 0,
-          explanation: "C’est un scalaire.",
-          demonstration: "u·v = |u||v| cos θ, c’est un nombre réel."
-        };
-      }
-
-      if (kind === "u1_4") {
-        q = {
-          question: "Une base d'un espace vectoriel permet de :",
-          options: [
-            "décomposer tout vecteur de manière unique",
-            "calculer une dérivée",
-            "calculer une intégrale",
-            "tracer une parabole"
-          ],
-          correct: 0,
-          explanation: "Une base permet d’écrire tout vecteur de façon unique.",
-          demonstration: "Chaque vecteur est combinaison linéaire des vecteurs de la base."
-        };
-      }
-
-      if (kind === "u1_5") {
-        const a = randomInt(2, 7);
-        q = {
-          question: `La limite de ${a}/x quand x tend vers +∞ est :`,
-          options: ["0", "1", "+∞", "-∞"],
-          correct: 0,
-          explanation: `La limite vaut 0.`,
-          demonstration: `Quand x devient très grand, ${a}/x tend vers 0.`
-        };
-      }
-    }
-
-    if (level === "universite" && className === "L2") {
-      if (kind === "u2_1") {
-        q = {
-          question: "Une matrice symétrique réelle est :",
-          options: ["toujours diagonalisable", "toujours nulle", "jamais inversible", "toujours constante"],
-          correct: 0,
-          explanation: "Elle est diagonalisable dans une base orthonormée.",
-          demonstration: "C’est le théorème spectral."
-        };
-      }
-
-      if (kind === "u2_2") {
-        q = {
-          question: "Une application linéaire conserve :",
-          options: ["la combinaison linéaire", "seulement l’addition", "seulement la division", "aucune structure"],
-          correct: 0,
-          explanation: "Elle conserve la combinaison linéaire.",
-          demonstration: "T(αu + βv) = αT(u) + βT(v)."
-        };
-      }
-
-      if (kind === "u2_3") {
-        const x = randomInt(2, 9);
-        const y = randomInt(2, 9);
-        q = {
-          question: `Quelle est la norme du vecteur (${x}, ${y}) ?`,
-          options: [Math.sqrt(x * x + y * y) - 1, Math.sqrt(x * x + y * y), x + y, x * y],
-          correct: 1,
-          explanation: `La norme est √(${x}² + ${y}²).`,
-          demonstration: `||v|| = √(x² + y²).`
-        };
-      }
-
-      if (kind === "u2_4") {
-        q = {
-          question: "Un système linéaire est compatible s’il a :",
-          options: ["au moins une solution", "aucune solution", "une matrice nulle", "deux variables"],
-          correct: 0,
-          explanation: "Le système est compatible s’il a au moins une solution.",
-          demonstration: "Il existe un vecteur solution qui satisfait toutes les équations."
-        };
-      }
-
-      if (kind === "u2_5") {
-        q = {
-          question: "La dimension de l’espace M₂(ℝ) est :",
-          options: ["2", "3", "4", "6"],
-          correct: 2,
-          explanation: "La dimension est 4.",
-          demonstration: "Une matrice 2×2 a 4 coefficients indépendants."
-        };
-      }
-    }
-
-    if (level === "universite" && className === "L3") {
-      if (kind === "u3_1") {
-        q = {
-          question: "Une suite convergente est :",
-          options: ["toujours décroissante", "toujours monotone", "bornée", "toujours divergente"],
-          correct: 2,
-          explanation: "Une suite convergente est bornée.",
-          demonstration: "Si elle tend vers une limite, elle reste dans un intervalle autour de cette limite."
-        };
-      }
-
-      if (kind === "u3_2") {
-        q = {
-          question: "La dérivée de e^x est :",
-          options: ["x e^x", "e^x", "ln(x)", "x"],
-          correct: 1,
-          explanation: "La dérivée de e^x est e^x.",
-          demonstration: "La fonction exponentielle est sa propre dérivée."
-        };
-      }
-
-      if (kind === "u3_3") {
-        q = {
-          question: "L’intégrale de 0 sur [a, b] vaut :",
-          options: ["1", "a", "b - a", "0"],
-          correct: 3,
-          explanation: "La réponse est 0.",
-          demonstration: "L’aire sous une fonction nulle est nulle."
-        };
-      }
-
-      if (kind === "u3_4") {
-        q = {
-          question: "La limite de sin(x)/x quand x tend vers 0 vaut :",
-          options: ["0", "1", "+∞", "x"],
-          correct: 1,
-          explanation: "La limite vaut 1.",
-          demonstration: "C’est une limite classique du calcul différentiel."
-        };
-      }
-
-      if (kind === "u3_5") {
-        q = {
-          question: "Le déterminant d’une matrice carrée est non nul si et seulement si :",
-          options: ["la matrice est inversible", "la matrice est nulle", "la matrice est symétrique", "la matrice est diagonale"],
-          correct: 0,
-          explanation: "Le déterminant est non nul si et seulement si la matrice est inversible.",
-          demonstration: "C’est la condition d’inversibilité d’une matrice."
-        };
-      }
-    }
-
-    if (!q) {
-      q = {
-        question: "Quelle est la bonne réponse ?",
-        options: ["A", "B", "C", "D"],
-        correct: 0,
-        explanation: "Réponse de base.",
-        demonstration: "Explication de base."
-      };
-    }
-
-    const mixed = shuffle(q.options);
-    const goodIndex = mixed.indexOf(q.options[q.correct]);
-
-    result.push({
-      question: q.question,
-      options: mixed,
-      correct: goodIndex,
-      explanation: q.explanation,
-      demonstration: q.demonstration
-    });
+/* ------------------------------------------------------------------ navigation */
+function initNavigation() {
+  $("burger").addEventListener("click", () => {
+    const ouvert = $("menu").classList.toggle("ouvert");
+    $("burger").setAttribute("aria-expanded", ouvert);
+  });
+  $("menu").addEventListener("click", (e) => { if (e.target.tagName === "A") $("menu").classList.remove("ouvert"); });
+  document.querySelectorAll("[data-ouvrir-compte]").forEach((b) => b.addEventListener("click", ouvrirCompte));
+  document.querySelectorAll(".modal").forEach((m) => {
+    m.addEventListener("click", (e) => { if (e.target === m || e.target.hasAttribute("data-fermer")) m.hidden = true; });
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".modal").forEach((m) => (m.hidden = true)); });
+  const liens = [...document.querySelectorAll(".menu a")];
+  const sections = liens.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver((entrees) => {
+      entrees.forEach((en) => { if (en.isIntersecting) liens.forEach((a) => a.classList.toggle("actif", a.getAttribute("href") === "#" + en.target.id)); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((s) => obs.observe(s));
   }
-
-  return result;
 }
 
-function getUserLevelFromXp(xp) {
-  if (xp >= 2000) return 10;
-  if (xp >= 1500) return 9;
-  if (xp >= 1200) return 8;
-  if (xp >= 900) return 7;
-  if (xp >= 650) return 6;
-  if (xp >= 450) return 5;
-  if (xp >= 300) return 4;
-  if (xp >= 180) return 3;
-  if (xp >= 80) return 2;
-  return 1;
+/* ------------------------------------------------------------------ données publiques */
+async function chargerStats() {
+  try {
+    const r = await api("/api/public/stats", { jeton: "" });
+    $("sJoueurs").textContent = nombre(r.joueurs);
+    $("sEnLigne").textContent = nombre(r.en_ligne);
+    $("sReponses").textContent = nombre(r.reponses);
+    $("sRecord").textContent = nombre(r.points_max);
+  } catch (e) { /* le site reste utilisable sans ces chiffres */ }
 }
 
-function showNotificationBubble(message) {
-  let bubble = document.getElementById("omnimathBubble");
-  if (!bubble) {
-    bubble = document.createElement("div");
-    bubble.id = "omnimathBubble";
-    bubble.className = "notification-bubble";
-    document.body.appendChild(bubble);
+async function chargerClassement() {
+  const ol = $("classement");
+  const classe = $("filtreClasse").value;
+  try {
+    const r = await api("/api/public/classement" + (classe ? "?classe=" + encodeURIComponent(classe) : ""));
+    vider(ol);
+    if (!r.classement.length) { ol.append(h("li", { class: "vide" }, "Aucun joueur dans ce niveau pour l'instant. Sois le premier !")); return; }
+    r.classement.forEach((j) => ol.append(h("li", { class: j.moi ? "moi" : "" },
+      h("span", { class: "pos" }, j.pos),
+      h("span", { class: "rond" + (j.en_ligne ? " on" : "") }, initiales(j.nom)),
+      h("span", { class: "qui" }, h("b", null, j.nom + (j.moi ? " (toi)" : "")), h("small", null, [j.grade, j.classe, "niveau " + j.niveau_profil].filter(Boolean).join(" · "))),
+      h("span", { class: "pts" }, nombre(j.points_rang) + " pts"))));
+  } catch (e) {
+    vider(ol).append(h("li", { class: "vide" }, e.message));
   }
-
-  bubble.textContent = message;
-  bubble.classList.add("show");
-
-  clearTimeout(showNotificationBubble.timeoutId);
-  showNotificationBubble.timeoutId = setTimeout(() => {
-    bubble.classList.remove("show");
-  }, 3000);
 }
 
-function updateDashboardStats() {
-  if (typeof Compte !== "undefined") Compte.majTableau();
+/* ------------------------------------------------------------------ compte : ouverture / session */
+function ouvrirCompte() {
+  if (etat.jeton && etat.compte) { montrerEspace(true); return; }
+  afficherEcran("auth");
+  $("modalCompte").hidden = false;
+  setTimeout(() => $("lEmail").focus(), 50);
+}
+function afficherEcran(nom) {
+  $("ecranAuth").hidden = nom !== "auth";
+  $("formCode").hidden = nom !== "code";
+  $("ecranBienvenue").hidden = nom !== "bienvenue";
+}
+function basculerAuth(mode) {
+  document.querySelectorAll("[data-auth]").forEach((b) => b.classList.toggle("on", b.dataset.auth === mode));
+  $("formConnexion").hidden = mode !== "connexion";
+  $("formInscription").hidden = mode !== "inscription";
 }
 
-function setLevel(level) {
-  currentLevel = level;
-  const data = levelsData[level];
-  currentClass = data.classes[0];
-
-  document.querySelectorAll(".level-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.level === level);
-  });
-
-  populateClassOptions();
-  renderCourses();
+function sauverJeton(jeton, durable) {
+  etat.jeton = jeton;
+  try { (durable ? localStorage : sessionStorage).setItem(CLE, jeton); (durable ? sessionStorage : localStorage).removeItem(CLE); } catch (e) { /* navigation privée */ }
+}
+function lireJeton() {
+  try { return localStorage.getItem(CLE) || sessionStorage.getItem(CLE) || ""; } catch (e) { return ""; }
 }
 
-function populateClassOptions() {
-  const data = levelsData[currentLevel];
-  const select = document.getElementById("classSelect");
-  select.innerHTML = "";
-
-  data.classes.forEach((cls) => {
-    const option = document.createElement("option");
-    option.value = cls;
-    option.textContent = cls;
-    if (cls === currentClass) option.selected = true;
-    select.appendChild(option);
-  });
+function demarrerSession(compte) {
+  etat.compte = compte;
+  $("btnCompte").textContent = "Mon espace";
+  $("modalCompte").hidden = true;
+  $("encartCo").hidden = true;
+  remplirEspace();
+  montrerEspace(false);
+  demarrerMinuteurs();
+  chargerInvitations(true);
 }
 
-function renderCourses() {
-  const data = levelsData[currentLevel];
-  const container = document.getElementById("coursesContainer");
-  container.innerHTML = "";
-
-  data.courses.forEach((course) => {
-    const card = document.createElement("div");
-    card.className = "rounded-3xl border border-slate-800 bg-slate-900/60 p-6 card-hover";
-    card.innerHTML = `
-      <div class="flex items-center justify-between gap-3 mb-4">
-        <span class="text-[10px] uppercase tracking-[0.18em] text-sky-400">${course.count}</span>
-        <span class="text-xs text-slate-500">${data.label}</span>
-      </div>
-      <h3 class="text-xl font-black text-white mb-2">${course.title}</h3>
-      <p class="text-sky-300 text-sm mb-3">${course.subtitle}</p>
-      <p class="text-slate-400 text-sm leading-relaxed mb-6">${course.description}</p>
-      <div class="flex gap-3">
-        <button class="view-course-btn flex-1 rounded-xl border border-slate-700 bg-slate-950/80 text-sky-400 py-2.5 font-bold" data-id="${course.id}">Voir le cours</button>
-        <button class="start-quiz-btn flex-1 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 py-2.5 font-bold" data-id="${course.id}">S’entraîner</button>
-      </div>
-    `;
-    container.appendChild(card);
-  });
-
-  attachCourseEvents();
+function deconnecter(silencieux) {
+  etat.minuteurs.forEach(clearInterval);
+  etat.minuteurs = [];
+  etat.jeton = ""; etat.compte = null; etat.invitations = []; etat.vus.clear();
+  try { localStorage.removeItem(CLE); sessionStorage.removeItem(CLE); } catch (e) { /* ignoré */ }
+  $("espace").hidden = true;
+  $("btnCompte").textContent = "Connexion";
+  $("encartCo").hidden = false;
+  chargerClassement();
+  if (!silencieux) toast("Tu es déconnecté.");
 }
 
-function findCourseById(courseId) {
-  const data = levelsData[currentLevel];
-  return data.courses.find((course) => course.id === courseId) || null;
+function montrerEspace(defiler) {
+  $("espace").hidden = false;
+  if (defiler) $("espace").scrollIntoView({ behavior: "smooth" });
 }
 
-function attachCourseEvents() {
-  document.querySelectorAll(".view-course-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const course = findCourseById(btn.dataset.id);
-      openCourseModal(course);
-    });
-  });
-
-  document.querySelectorAll(".start-quiz-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const course = findCourseById(btn.dataset.id);
-      launchQuiz(course);
-    });
-  });
+function demarrerMinuteurs() {
+  etat.minuteurs.forEach(clearInterval);
+  const ping = () => { if (etat.jeton && !document.hidden) api("/api/ping", { methode: "POST" }).catch(() => {}); };
+  ping();
+  etat.minuteurs = [setInterval(ping, 45000), setInterval(() => { if (!document.hidden) chargerInvitations(false); }, 12000)];
 }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && etat.jeton) chargerInvitations(false); });
 
-function openCourseModal(course) {
-  if (!course) return;
-
-  const modal = document.getElementById("courseModal");
-  const modalLevel = document.getElementById("modalLevel");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalContent = document.getElementById("modalContent");
-
-  modalLevel.textContent = `${levelsData[currentLevel].label} • ${currentClass}`;
-  if (typeof Compte !== "undefined") Compte.coursLu(course.title);
-  modalTitle.textContent = course.title;
-  modalContent.innerHTML = course.content;
-
-  modal.classList.remove("hidden");
-  modal.classList.add("flex");
-}
-
-function closeCourseModal() {
-  const modal = document.getElementById("courseModal");
-  modal.classList.add("hidden");
-  modal.classList.remove("flex");
-}
-
-function launchQuiz(course) {
-  const generated = buildQuestionSet(currentLevel, currentClass, selectedQuestionCount);
-  quizQuestions = generated;
-  quizIndex = 0;
-  score = 0;
-  combo = 0;
-  maxCombo = 0;
-
-  const quizQuestionBlock = document.getElementById("quizQuestionBlock");
-  const quizResultBlock = document.getElementById("quizResultBlock");
-  const currentView = document.getElementById("currentIndexView");
-  const totalView = document.getElementById("totalQuestionsView");
-  const progressFill = document.getElementById("progressFill");
-  const nextBtn = document.getElementById("nextQuestionBtn");
-  const comboBadge = document.getElementById("comboBadge");
-  const explanationBox = document.getElementById("quizExplanationBox");
-
-  totalView.textContent = quizQuestions.length;
-  currentView.textContent = 1;
-
-  progressFill.style.width = "0%";
-  comboBadge.classList.add("hidden");
-  comboBadge.textContent = "🔥 Combo x1";
-
-  quizResultBlock.classList.add("hidden");
-  quizQuestionBlock.classList.remove("hide");
-  explanationBox.classList.add("hidden");
-  nextBtn.textContent = "Question suivante";
-
-  function showQuestion() {
-    const q = quizQuestions[quizIndex];
-    if (!q) return;
-
-    document.getElementById("quizQuestion").textContent = q.question;
-    const optionsNode = document.getElementById("quizOptions");
-    optionsNode.innerHTML = "";
-
-    q.options.forEach((option, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "quiz-option rounded-2xl border border-slate-700 bg-slate-950/80 p-4 text-left font-semibold text-slate-200";
-      btn.textContent = option;
-      btn.addEventListener("click", () => handleAnswer(btn, idx, q));
-      optionsNode.appendChild(btn);
-    });
-
-    currentView.textContent = String(quizIndex + 1);
-    const percent = ((quizIndex + 1) / quizQuestions.length) * 100;
-    progressFill.style.width = `${percent}%`;
+async function restaurerSession() {
+  const j = lireJeton();
+  if (!j) return;
+  etat.jeton = j;
+  try {
+    const r = await api("/api/moi");
+    demarrerSession(r.compte);
+  } catch (e) {
+    etat.jeton = "";
   }
-
-  function updateComboDisplay() {
-    comboBadge.textContent = `🔥 Combo x${combo}`;
-    if (combo > 1) {
-      comboBadge.classList.remove("hidden");
-    } else {
-      comboBadge.classList.add("hidden");
-    }
-  }
-
-  function handleAnswer(button, selectedIndex, q) {
-    const buttons = [...document.querySelectorAll("#quizOptions button")];
-    const explanationBox = document.getElementById("quizExplanationBox");
-    const resultTitle = document.getElementById("resultTitle");
-    const resultText = document.getElementById("resultText");
-    const detailedText = document.getElementById("detailedExplanationText");
-    const detailedExplanation = document.getElementById("detailedExplanation");
-    const toggleBtn = document.getElementById("toggleDetailBtn");
-
-    buttons.forEach((opt) => {
-      opt.disabled = true;
-      opt.classList.add("opacity-80");
-    });
-
-    if (selectedIndex === q.correct) {
-      button.classList.add("border-emerald-500", "bg-emerald-500/10", "text-emerald-300");
-      combo++;
-      maxCombo = Math.max(maxCombo, combo);
-      updateComboDisplay();
-
-      resultTitle.textContent = "Bonne réponse !";
-      resultTitle.classList.remove("text-red-300");
-      resultTitle.classList.add("text-emerald-300");
-      resultText.textContent = q.explanation;
-      detailedText.textContent = q.demonstration;
-      score++;
-    } else {
-      button.classList.add("border-red-500", "bg-red-500/10", "text-red-300");
-      buttons[q.correct].classList.add("border-emerald-500", "bg-emerald-500/10", "text-emerald-300");
-      combo = 0;
-      updateComboDisplay();
-
-      resultTitle.textContent = "Réponse correcte";
-      resultTitle.classList.remove("text-emerald-300");
-      resultTitle.classList.add("text-red-300");
-      resultText.textContent = `${q.options[q.correct]} est la bonne réponse. ${q.explanation}`;
-      detailedText.textContent = q.demonstration;
-    }
-
-    explanationBox.classList.remove("hidden");
-    detailedExplanation.classList.add("hidden");
-    toggleBtn.textContent = "Voir la démonstration";
-
-    toggleBtn.onclick = () => {
-      detailedExplanation.classList.toggle("hidden");
-      toggleBtn.textContent = detailedExplanation.classList.contains("hidden")
-        ? "Voir la démonstration"
-        : "Masquer la démonstration";
-    };
-
-    updateDashboardStats();
-
-    setTimeout(() => {
-      if (quizIndex < quizQuestions.length - 1) {
-        document.getElementById("quizQuestionBlock").classList.add("hide");
-        document.getElementById("quizResultBlock").classList.remove("hidden");
-        document.getElementById("quizResultTitle").textContent =
-          selectedIndex === q.correct ? "Bonne réponse !" : "Réponse correcte";
-        document.getElementById("quizResultText").textContent = q.explanation;
-        document.getElementById("nextQuestionBtn").textContent = "Question suivante";
-      } else {
-        document.getElementById("quizQuestionBlock").classList.add("hide");
-        document.getElementById("quizResultBlock").classList.remove("hidden");
-
-        const pct = Math.round((score / quizQuestions.length) * 100);
-
-        document.dispatchEvent(new CustomEvent("quizFinished", {
-          detail: { percent: pct, combo: maxCombo, bonnes: score, total: quizQuestions.length }
-        }));
-
-        document.getElementById("quizResultTitle").textContent = "Session terminée";
-        document.getElementById("quizResultText").textContent =
-          `Score final : ${score}/${quizQuestions.length} • ${pct}% de réussite • Max combo : x${maxCombo}. Continuez l’entraînement pour progresser.`;
-        document.getElementById("nextQuestionBtn").textContent = "Rejouer";
-      }
-    }, 600);
-  }
-
-  document.getElementById("nextQuestionBtn").onclick = () => {
-    const qBlock = document.getElementById("quizQuestionBlock");
-    const rBlock = document.getElementById("quizResultBlock");
-    const explanationBox = document.getElementById("quizExplanationBox");
-    const detailedExplanation = document.getElementById("detailedExplanation");
-    const toggleBtn = document.getElementById("toggleDetailBtn");
-
-    rBlock.classList.add("hidden");
-    qBlock.classList.remove("hide");
-    explanationBox.classList.add("hidden");
-    detailedExplanation.classList.add("hidden");
-    toggleBtn.textContent = "Voir la démonstration";
-
-    quizIndex++;
-
-    if (quizIndex >= quizQuestions.length) {
-      quizIndex = 0;
-      score = 0;
-      combo = 0;
-      maxCombo = 0;
-      updateDashboardStats();
-    }
-
-    showQuestion();
-  };
-
-  showQuestion();
-  document.getElementById("quizApp").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function askNotificationPermission() {
-  if (!("Notification" in window)) {
-    showNotificationBubble("Les notifications ne sont pas supportées sur ce navigateur.");
-    return;
-  }
+/* ------------------------------------------------------------------ connexion / inscription */
+function initAuth() {
+  document.querySelectorAll("[data-auth]").forEach((b) => b.addEventListener("click", () => basculerAuth(b.dataset.auth)));
+  $("btnCompte").addEventListener("click", ouvrirCompte);
 
-  Notification.requestPermission().then((permission) => {
-    if (permission === "granted") {
-      showNotificationBubble("Rappels activés !");
-      setTimeout(() => {
-        new Notification("Omnimath.dev", {
-          body: "Reviens pour renforcer ton niveau et gagner encore plus d’XP !"
-        });
-      }, 1500);
-    } else {
-      showNotificationBubble("Les notifications n'ont pas été autorisées.");
-    }
+  $("formConnexion").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bouton = e.submitter || e.target.querySelector("button[type=submit]");
+    const email = $("lEmail").value.trim().toLowerCase(), mdp = $("lMdp").value;
+    if (!email || !mdp) return msg("msgConnexion", "Entre ton adresse e-mail et ton mot de passe.");
+    msg("msgConnexion", "Connexion…", true);
+    await occupe(bouton, async () => {
+      try {
+        const r = await api("/api/connexion", { methode: "POST", corps: { email, mot_de_passe: mdp }, jeton: "" });
+        $("lMdp").value = "";
+        msg("msgConnexion", "");
+        if (r.connecte) { sauverJeton(r.jeton, $("lRester").checked); demarrerSession(r.compte); toast("Bienvenue " + r.compte.nom + " !"); }
+        else demanderCode(r.jeton, email);
+      } catch (err) { msg("msgConnexion", err.message); }
+    })();
+  });
+
+  $("formInscription").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bouton = e.submitter || e.target.querySelector("button[type=submit]");
+    const corps = { nom: $("iNom").value.trim(), ile: $("iIle").value, email: $("iEmail").value.trim().toLowerCase(), mot_de_passe: $("iMdp").value };
+    if (!corps.nom || !corps.ile || !corps.email || !corps.mot_de_passe) return msg("msgInscription", "Remplis tous les champs.");
+    if (corps.mot_de_passe.length < 6) return msg("msgInscription", "Mot de passe : 6 caractères minimum.");
+    msg("msgInscription", "Création du compte…", true);
+    await occupe(bouton, async () => {
+      try {
+        const r = await api("/api/inscription", { methode: "POST", corps, jeton: "" });
+        etat.nouvelId = r.identifiant;
+        $("iMdp").value = "";
+        msg("msgInscription", "");
+        if (r.verification_requise) demanderCode(r.jeton, corps.email, true);
+        else { sauverJeton(r.jeton, true); await terminerInscription(); }
+      } catch (err) { msg("msgInscription", err.message); }
+    })();
+  });
+
+  $("formCode").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bouton = e.submitter || e.target.querySelector("button[type=submit]");
+    const code = $("codeVal").value.trim();
+    if (!/^\d{6}$/.test(code)) return msg("msgCode", "Le code contient exactement 6 chiffres.");
+    await occupe(bouton, async () => {
+      try {
+        await api("/api/verifier_email", { methode: "POST", corps: { code }, jeton: etat.tempJeton });
+        sauverJeton(etat.tempJeton, true);
+        etat.tempJeton = "";
+        msg("msgCode", "");
+        await terminerInscription();
+      } catch (err) { msg("msgCode", err.message); }
+    })();
+  });
+  $("btnRenvoyer").addEventListener("click", async () => {
+    try {
+      await api("/api/renvoyer_code", { methode: "POST", jeton: etat.tempJeton });
+      msg("msgCode", "Un nouveau code vient d'être envoyé.", true);
+    } catch (err) { msg("msgCode", err.message); }
+  });
+  $("btnVersEspace").addEventListener("click", () => { $("modalCompte").hidden = true; montrerEspace(true); });
+  $("copierIdNouveau").addEventListener("click", () => copier(etat.nouvelId));
+}
+
+function demanderCode(jeton, email, nouveau) {
+  etat.tempJeton = jeton;
+  $("codeEmail").textContent = email;
+  $("codeVal").value = "";
+  msg("msgCode", nouveau ? "Compte créé : confirme ton e-mail pour continuer." : "Confirme ton adresse e-mail pour continuer.", true);
+  afficherEcran("code");
+  $("codeVal").focus();
+}
+
+async function terminerInscription() {
+  const r = await api("/api/moi");
+  demarrerSession(r.compte);
+  $("modalCompte").hidden = false;
+  $("idNouveau").textContent = r.compte.identifiant;
+  etat.nouvelId = r.compte.identifiant;
+  afficherEcran("bienvenue");
+}
+
+/* mot de passe / e-mail oublié */
+function initOubli() {
+  $("btnOubli").addEventListener("click", () => { $("modalCompte").hidden = true; msg("msgOubli", ""); $("modalOubli").hidden = false; });
+  document.querySelectorAll("[data-oubli]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-oubli]").forEach((x) => x.classList.toggle("on", x === b));
+    $("oubliMdp").hidden = b.dataset.oubli !== "mdp";
+    $("oubliEmail").hidden = b.dataset.oubli !== "email";
+    msg("msgOubli", "");
+  }));
+  $("formOubli").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bouton = e.submitter || e.target.querySelector("button[type=submit]");
+    const parEmail = !$("oubliMdp").hidden;
+    const corps = parEmail ? { email: $("oEmail").value.trim() } : { identifiant: $("oId").value.trim(), nom: $("oNom").value.trim(), ile: $("oIle").value };
+    if (parEmail ? !corps.email : (!corps.identifiant || !corps.nom || !corps.ile)) return msg("msgOubli", "Remplis les champs demandés.");
+    msg("msgOubli", "Envoi…", true);
+    await occupe(bouton, async () => {
+      try {
+        const r = await api("/api/mdp_oublie", { methode: "POST", corps, jeton: "" });
+        msg("msgOubli", r.message, true);
+      } catch (err) { msg("msgOubli", err.message); }
+    })();
   });
 }
 
-function scheduleReminder() {
-  const reminderDelay = 1000 * 60 * 60 * 8;
-
-  setInterval(() => {
-    if (currentUser && "Notification" in window && Notification.permission === "granted") {
-      new Notification("Rappel Omnimath", {
-        body: `${currentUser.pseudo}, reviens faire un petit quiz et augmenter ton niveau.`
-      });
-    }
-  }, reminderDelay);
-}
-
-document.getElementById("closeModalBtn").addEventListener("click", closeCourseModal);
-document.getElementById("modalCloseSecondary").addEventListener("click", closeCourseModal);
-
-document.querySelectorAll(".level-btn").forEach((btn) => {
-  btn.addEventListener("click", () => setLevel(btn.dataset.level));
-});
-
-document.getElementById("classSelect").addEventListener("change", (e) => {
-  currentClass = e.target.value;
-  renderCourses();
-});
-
-document.querySelectorAll(".question-count-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    selectedQuestionCount = Number(btn.dataset.count);
-
-    document.querySelectorAll(".question-count-btn").forEach((b) => {
-      b.classList.remove("bg-sky-500", "text-slate-950", "border-sky-500");
-      b.classList.add("bg-slate-950", "text-slate-200", "border-slate-700");
-    });
-
-    btn.classList.remove("bg-slate-950", "text-slate-200", "border-slate-700");
-    btn.classList.add("bg-sky-500", "text-slate-950", "border-sky-500");
+/* ------------------------------------------------------------------ espace joueur */
+function initOnglets() {
+  $("tabsEspace").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tab]");
+    if (!b) return;
+    ouvrirOnglet(b.dataset.tab);
   });
-});
-
-setLevel("college");
-
-const defaultCountBtn = document.querySelector('.question-count-btn[data-count="3"]');
-if (defaultCountBtn) {
-  defaultCountBtn.classList.remove("bg-slate-950", "text-slate-200", "border-slate-700");
-  defaultCountBtn.classList.add("bg-sky-500", "text-slate-950", "border-sky-500");
+  $("badgeInvit").addEventListener("click", () => { montrerEspace(true); ouvrirOnglet("defis"); });
+}
+function ouvrirOnglet(nom) {
+  document.querySelectorAll("#tabsEspace .tab").forEach((t) => t.classList.toggle("on", t.dataset.tab === nom));
+  ["profil", "joueurs", "defis", "reglages"].forEach((n) => ($("tab-" + n).hidden = n !== nom));
+  if (nom === "joueurs" && !etat.enLigneCharge) chargerEnLigne();
+  if (nom === "defis") chargerInvitations(false);
+  if (nom === "profil") rafraichirCompte();
 }
 
-updateDashboardStats();
-scheduleReminder();
+async function rafraichirCompte() {
+  try { const r = await api("/api/moi"); etat.compte = r.compte; remplirEspace(true); } catch (e) { /* silencieux */ }
+}
+
+function remplirOptions(select, valeurs, vide) {
+  vider(select);
+  if (vide) select.append(h("option", { value: "" }, vide));
+  valeurs.forEach((v) => select.append(h("option", { value: v }, v)));
+}
+
+function remplirEspace(sansFormulaire) {
+  const c = etat.compte;
+  if (!c) return;
+  $("espaceTitre").textContent = "Bonjour " + c.nom;
+  $("espaceSous").textContent = (c.niveau ? "Classe : " + c.niveau + " · " : "Classe non renseignée · ") + "Île : " + (c.ile || "—");
+
+  const prec = c.total ? Math.round((1000 * c.bonnes) / c.total) / 10 : 0;
+  vider($("carteProfil")).append(
+    h("h3", null, "Mes statistiques"),
+    h("p", null, h("span", { class: "grade" }, "Niveau " + c.niveau_profil), " ", h("span", { class: "muted" }, nombre(c.points_de_rang) + " points de rang")),
+    h("div", { class: "kpis" },
+      kpi(nombre(c.parties), "parties"), kpi(prec + " %", "précision"), kpi(nombre(c.serie_jours), "jours de suite"),
+      kpi(nombre(c.bonnes), "bonnes réponses"), kpi(nombre(c.total), "réponses"), kpi(nombre(c.xp), "XP")),
+    !c.niveau ? h("p", { class: "note", style: "margin-top:12px" }, "⚠ Renseigne ta classe à droite pour débloquer les activités et casse-tête de l'application.") : null
+  );
+  listeChapitres($("listeChapitres"), c.stats_chapitres, $("carteChapitres"));
+
+  if (!sansFormulaire) {
+    $("pNom").value = c.nom || "";
+    remplirOptions($("pNiveau"), NIVEAUX, "— Choisir ma classe —");
+    remplirOptions($("pClasse"), CATEGORIES, "— Choisir mon niveau —");
+    $("pNiveau").value = c.niveau || ""; $("pClasse").value = c.classe || "";
+    $("pAge").value = c.age || ""; $("pSexe").value = c.sexe || "";
+  }
+  $("monId").textContent = c.identifiant;
+  vider($("infosCompte")).append(
+    h("dt", null, "E-mail"), h("dd", null, c.email + (c.email_verifie ? " ✔" : " (non vérifié)")),
+    h("dt", null, "Île"), h("dd", null, c.ile || "—"));
+}
+const kpi = (v, l) => h("div", { class: "kpi" }, h("b", null, v), h("span", null, l));
+
+function listeChapitres(conteneur, stats, carte) {
+  const lignes = Object.entries(stats || {}).filter(([, v]) => v && v[1] > 0).sort((a, b) => b[1][1] - a[1][1]).slice(0, 10);
+  if (carte) carte.hidden = !lignes.length;
+  vider(conteneur);
+  lignes.forEach(([nom, [bonnes, total]]) => {
+    const p = Math.round((100 * bonnes) / total);
+    conteneur.append(h("div", { class: "chap" }, h("span", null, nom), h("div", { class: "barre" }, h("i", { style: "width:" + p + "%" })), h("span", null, p + " %")));
+  });
+  if (!lignes.length && !carte) conteneur.append(h("p", { class: "vide" }, "Pas encore de statistiques par chapitre."));
+}
+
+function initProfil() {
+  $("formProfil").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bouton = e.submitter || e.target.querySelector("button[type=submit]");
+    const corps = { nom: $("pNom").value.trim(), niveau_utilisateur: $("pNiveau").value, classe_utilisateur: $("pClasse").value, age: $("pAge").value.trim(), sexe: $("pSexe").value };
+    if (corps.nom.length < 2) return msg("msgProfil", "Entre ton nom (2 caractères minimum).");
+    await occupe(bouton, async () => {
+      try {
+        const r = await api("/api/compte/profil", { methode: "POST", corps });
+        etat.compte = r.compte;
+        remplirEspace(true);
+        msg("msgProfil", "Profil enregistré ✔ L'application le recevra à ta prochaine connexion.", true);
+      } catch (err) { msg("msgProfil", err.message); }
+    })();
+  });
+  $("formMdp").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bouton = e.submitter || e.target.querySelector("button[type=submit]");
+    const corps = { ancien: $("mdpAncien").value, nouveau: $("mdpNouveau").value };
+    if (!corps.ancien || corps.nouveau.length < 6) return msg("msgMdp", "Entre ton mot de passe actuel et un nouveau (6 caractères minimum).");
+    await occupe(bouton, async () => {
+      try {
+        await api("/api/compte/mot_de_passe", { methode: "POST", corps });
+        $("mdpAncien").value = $("mdpNouveau").value = "";
+        msg("msgMdp", "Mot de passe modifié ✔ Tes autres appareils sont déconnectés.", true);
+      } catch (err) { msg("msgMdp", err.message); }
+    })();
+  });
+  $("copierId").addEventListener("click", () => copier(etat.compte && etat.compte.identifiant));
+  $("btnDeconnexion").addEventListener("click", () => deconnecter(false));
+  $("btnSupprimer").addEventListener("click", async () => {
+    if (!confirm("Supprimer définitivement ton profil du serveur (classement, statistiques en ligne) ? Cette action est irréversible.")) return;
+    try {
+      await api("/api/joueur/supprimer", { methode: "POST", corps: {} });
+      deconnecter(true);
+      toast("Tes données en ligne ont été supprimées.");
+    } catch (err) { toast(err.message, true); }
+  });
+}
+
+async function copier(texte) {
+  if (!texte) return;
+  try { await navigator.clipboard.writeText(texte); toast("Copié ✔"); }
+  catch (e) { prompt("Copie ton identifiant :", texte); }
+}
+
+/* ------------------------------------------------------------------ joueurs : recherche, en ligne, fiche, défi */
+function ligneJoueur(j) {
+  const moi = etat.compte && j.identifiant === etat.compte.identifiant;
+  return h("div", { class: "ligne" },
+    h("span", { class: "rond" + (j.en_ligne ? " on" : "") }, initiales(j.nom)),
+    h("div", { class: "qui" }, h("b", null, j.nom + (moi ? " (toi)" : "")),
+      h("span", null, [j.grade, j.niveau || j.classe, j.en_ligne ? "🟢 en ligne" : "dernière connexion " + j.derniere_connexion].filter(Boolean).join(" · "))),
+    h("div", { class: "acts" },
+      h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => ouvrirFiche(j.identifiant) }, "Statistiques"),
+      moi ? null : h("button", { class: "btn btn-main btn-sm", type: "button", onclick: (e) => defier(j, e.currentTarget) }, "⚔️ Défier")));
+}
+
+async function chargerEnLigne() {
+  const zone = $("listeEnLigne");
+  try {
+    const r = await api("/api/joueurs/en_ligne");
+    etat.enLigneCharge = true;
+    vider(zone);
+    if (!r.joueurs.length) zone.append(h("p", { class: "vide" }, "Personne d'autre n'est en ligne pour l'instant. Reviens bientôt !"));
+    r.joueurs.forEach((j) => zone.append(ligneJoueur(j)));
+  } catch (e) { vider(zone).append(h("p", { class: "vide" }, e.message)); }
+}
+
+function initJoueurs() {
+  $("majEnLigne").addEventListener("click", chargerEnLigne);
+  $("formRecherche").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = $("qJoueur").value.trim();
+    const zone = $("resRecherche");
+    if (q.length < 2) return vider(zone).append(h("p", { class: "vide" }, "Tape au moins 2 caractères."));
+    try {
+      const r = await api("/api/joueurs/recherche?q=" + encodeURIComponent(q));
+      vider(zone);
+      if (!r.joueurs.length) zone.append(h("p", { class: "vide" }, "Aucun joueur trouvé. Vérifie l'orthographe ou l'identifiant."));
+      r.joueurs.forEach((j) => zone.append(ligneJoueur(j)));
+    } catch (err) { vider(zone).append(h("p", { class: "vide" }, err.message)); }
+  });
+}
+
+async function ouvrirFiche(ident) {
+  const zone = vider($("ficheJoueur")).appendChild(h("p", { class: "muted" }, "Chargement…")).parentNode;
+  $("modalJoueur").hidden = false;
+  try {
+    const j = await api("/api/joueur/" + encodeURIComponent(ident));
+    const moi = etat.compte && j.identifiant === etat.compte.identifiant;
+    const chap = h("div");
+    vider(zone).append(
+      h("div", { class: "ligne", style: "border:0;background:none;padding:0" },
+        h("span", { class: "rond" + (j.en_ligne ? " on" : ""), style: "width:56px;height:56px;font-size:1.2rem" }, initiales(j.nom)),
+        h("div", { class: "qui" }, h("h2", { id: "titreJoueur", style: "margin:0" }, j.nom),
+          h("span", null, [j.niveau || j.classe, j.en_ligne ? "🟢 en ligne" : "dernière connexion " + j.derniere_connexion].filter(Boolean).join(" · ")))),
+      h("p", { style: "margin-top:12px" }, h("span", { class: "grade" }, j.grade), " ", h("span", { class: "muted" }, "Niveau " + j.niveau_profil + " · " + nombre(j.points_rang) + " pts")),
+      h("div", { class: "kpis" }, kpi(nombre(j.parties), "parties"), kpi(j.precision + " %", "précision"), kpi(nombre(j.serie_jours), "jours de suite"),
+        kpi(nombre(j.bonnes), "bonnes réponses"), kpi(nombre(j.total), "réponses"), kpi(j.identifiant, "identifiant")),
+      h("h3", { style: "margin-top:18px" }, "Chapitres travaillés"), chap,
+      moi ? null : h("div", { class: "btn-row", style: "margin-top:18px" },
+        h("button", { class: "btn btn-main", type: "button", onclick: (e) => defier(j, e.currentTarget) }, "⚔️ Défier " + j.nom)));
+    listeChapitres(chap, j.stats_chapitres, null);
+  } catch (err) { vider(zone).append(h("p", { class: "msg ko" }, err.message)); }
+}
+
+async function defier(joueur, bouton) {
+  await occupe(bouton, async () => {
+    try {
+      const r = await api("/api/duel/inviter", { methode: "POST", corps: { cible: joueur.identifiant, nb_questions: 10 } });
+      toast(r.message || "Invitation envoyée !");
+      $("modalJoueur").hidden = true;
+      chargerInvitations(false);
+      ouvrirOnglet("defis");
+    } catch (err) { toast(err.message, true); }
+  })();
+}
+
+/* ------------------------------------------------------------------ défis */
+async function chargerInvitations(premier) {
+  if (!etat.jeton) return;
+  try {
+    const r = await api("/api/duel/boite");
+    etat.invitations = r.invitations;
+    r.invitations.filter((i) => i.sens === "recue" && i.statut === "attente" && !etat.vus.has(i.id)).forEach((i) => {
+      etat.vus.add(i.id);
+      if (!premier) toast("⚔️ " + i.joueur_nom + " te défie !");
+    });
+    r.invitations.filter((i) => i.sens === "envoyee" && i.statut === "accepte" && !etat.vus.has("acc" + i.id)).forEach((i) => {
+      etat.vus.add("acc" + i.id);
+      if (!premier) toast("✅ " + i.joueur_nom + " a accepté ton défi ! Ouvre l'application.");
+    });
+    dessinerDefis(r.a_repondre);
+  } catch (e) { /* silencieux : on réessaiera */ }
+}
+
+function dessinerDefis(aRepondre) {
+  const b = $("badgeInvit"), n = $("nbDefis");
+  b.hidden = !aRepondre; n.hidden = !aRepondre;
+  if (aRepondre) { b.textContent = "⚔️ " + aRepondre + (aRepondre > 1 ? " défis" : " défi") + " à relever"; n.textContent = aRepondre; }
+  const recus = etat.invitations.filter((i) => i.sens === "recue"), envoyes = etat.invitations.filter((i) => i.sens === "envoyee");
+  remplir("defisRecus", recus, "Aucune invitation reçue.");
+  remplir("defisEnvoyes", envoyes, "Tu n'as défié personne pour l'instant.");
+}
+const libelle = { attente: "En attente", accepte: "Accepté", refuse: "Refusé", expire: "Expiré", annule: "Annulé" };
+function remplir(id, liste, vide) {
+  const zone = vider($(id));
+  if (!liste.length) return zone.append(h("p", { class: "vide" }, vide));
+  liste.forEach((i) => {
+    const actions = h("div", { class: "acts" });
+    if (i.statut === "attente" && i.sens === "recue") {
+      actions.append(
+        h("button", { class: "btn btn-main btn-sm", type: "button", onclick: (e) => repondre(i, true, e.currentTarget) }, "Accepter"),
+        h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: (e) => repondre(i, false, e.currentTarget) }, "Refuser"));
+    } else if (i.statut === "attente") {
+      actions.append(h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: (e) => annuler(i, e.currentTarget) }, "Annuler"));
+    }
+    const detail = i.statut === "accepte" && i.code_pin
+      ? h("span", null, "Code de la salle : ", h("span", { class: "codepin" }, i.code_pin), " — ouvre l'application, elle te propose de rejoindre.")
+      : h("span", null, libelle[i.statut] + (i.statut === "attente" ? " · expire dans " + Math.ceil(i.expire_dans / 60) + " min" : "") + " · " + i.nb_questions + " questions · " + i.classe);
+    zone.append(h("div", { class: "ligne", style: "flex-wrap:wrap" },
+      h("span", { class: "rond" + (i.en_ligne ? " on" : "") }, initiales(i.joueur_nom)),
+      h("div", { class: "qui", style: "min-width:200px" }, h("b", null, (i.sens === "recue" ? "De " : "Pour ") + i.joueur_nom), detail), actions));
+  });
+}
+async function repondre(inv, accepter, bouton) {
+  await occupe(bouton, async () => {
+    try {
+      const r = await api("/api/duel/repondre", { methode: "POST", corps: { id: inv.id, accepter } });
+      toast(accepter ? "Défi accepté ! Ouvre l'application pour jouer (code " + r.code_pin + ")." : "Invitation refusée.");
+      chargerInvitations(false);
+    } catch (err) { toast(err.message, true); chargerInvitations(false); }
+  })();
+}
+async function annuler(inv, bouton) {
+  await occupe(bouton, async () => {
+    try { await api("/api/duel/annuler", { methode: "POST", corps: { id: inv.id } }); chargerInvitations(false); }
+    catch (err) { toast(err.message, true); chargerInvitations(false); }
+  })();
+}
+
+/* ------------------------------------------------------------------ contact */
+function initContact() {
+  $("formContact").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bouton = e.submitter || e.target.querySelector("button[type=submit]");
+    const texte = $("cMsg").value.trim();
+    if (texte.length < 5) return msg("msgContact", "Écris un message d'au moins 5 caractères.");
+    const nom = $("cNom").value.trim() || (etat.compte && etat.compte.nom) || "visiteur";
+    const mail = $("cEmail").value.trim();
+    await occupe(bouton, async () => {
+      try {
+        await api("/api/avis", { methode: "POST", jeton: "", corps: { user: "site · " + nom, msg: (mail ? "[" + mail + "] " : "") + texte } });
+        $("cMsg").value = "";
+        msg("msgContact", "Message envoyé ✔ Merci, nous le lisons attentivement.", true);
+      } catch (err) { msg("msgContact", err.message); }
+    })();
+  });
+}
+
+/* ------------------------------------------------------------------ démarrage */
+function init() {
+  remplirOptions($("filtreClasse"), CATEGORIES, "Tous les niveaux");
+  $("filtreClasse").addEventListener("change", chargerClassement);
+  initNavigation(); initAuth(); initOubli(); initOnglets(); initProfil(); initJoueurs(); initContact();
+  chargerStats(); chargerClassement();
+  setInterval(() => { if (!document.hidden) chargerStats(); }, 60000);
+  restaurerSession();
+}
+init();
