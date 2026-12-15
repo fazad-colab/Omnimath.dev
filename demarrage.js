@@ -4,5 +4,6 @@ document.addEventListener("DOMContentLoaded", function () {
   Classement.demarrer();
   PageRangs.demarrer();
   Outils.demarrer();
+  Joueurs.demarrer();
   Compte.demarrer();
 });

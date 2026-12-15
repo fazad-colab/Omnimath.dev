@@ -131,8 +131,10 @@ const Classement = (function () {
   function demarrer() {
     el("classFiltre").addEventListener("change", function (e) { classe = e.target.value; charger(); });
     el("classActualiser").addEventListener("click", charger);
-    new IntersectionObserver(function (entrees) { visible = entrees[0].isIntersecting; if (visible) charger(); }, { threshold: 0.1 })
-      .observe(el("classement"));
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entrees) { visible = entrees[0].isIntersecting; if (visible) charger(); }, { threshold: 0.1 })
+        .observe(el("classement"));
+    } else visible = true;
     setInterval(function () { if (visible && !document.hidden) charger(); }, DELAI_DIRECT);
     document.addEventListener("compte-change", charger);
     charger();

@@ -3,28 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Omnimath.dev | Math Quiz Comores — la communauté des maths aux Comores</title>
-  <meta name="description" content="Omnimath.dev : la communauté de Math Quiz Comores. Connecte-toi, consulte les statistiques des joueurs, défie un ami en ligne et suis le classement." />
+  <title>Omnimath.dev | La communauté des maths aux Comores</title>
+  <meta name="description" content="Omnimath.dev, l'écosystème Math Quiz Comores : compte unique, rangs, classement, statistiques des joueurs, défis en ligne, calculatrice scientifique et aide." />
   <meta name="theme-color" content="#020817" />
+  <meta property="og:title" content="Omnimath.dev — Apprentissage mathématique innovant" />
+  <meta property="og:image" content="assets/logo-omnimath.webp" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+<div class="bandeau-serveur" id="bandeauServeur" hidden role="alert">Le serveur est injoignable pour le moment. Les pages publiques restent consultables ; réessaie dans un instant.</div>
+
 <header class="nav" id="haut">
   <div class="wrap nav-in">
     <a class="logo" href="#accueil" aria-label="Omnimath.dev, accueil">
-      <span class="logo-o">O</span>
-      <span><b>OMNIMATH</b><i>.dev</i><small>EdTech Comores</small></span>
+      <img src="assets/favicon.png" alt="" width="40" height="40" class="logo-img" />
+      <span><b>OMNIMATH</b><i>.dev</i><small>Apprentissage mathématique innovant</small></span>
     </a>
     <nav class="menu" id="menu" aria-label="Navigation principale">
-      <a href="#accueil">Accueil</a>
-      <a href="#nous">Qui sommes-nous</a>
-      <a href="#appli">L'application</a>
-      <a href="#communaute">Communauté</a>
-      <a href="#aide">Aide</a>
-      <a href="#contact">Contact</a>
+      <a href="#accueil" data-nav>Accueil</a>
+      <a href="#nous" data-nav>Qui sommes-nous</a>
+      <a href="#ecosysteme" data-nav>Écosystème</a>
+      <a href="#rangs" data-nav>Rangs</a>
+      <a href="#classement" data-nav>Classement</a>
+      <a href="#outils" data-nav>Outils</a>
+      <a href="#aide" data-nav>Aide</a>
+      <a href="#contact" data-nav>Contact</a>
     </nav>
     <div class="nav-actions">
+      <span class="etat-serveur" data-etat="off" title="État du serveur"><i></i><span class="etat-texte">…</span></span>
       <button class="btn btn-ghost" id="btnCompte" type="button">Connexion</button>
       <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
     </div>
@@ -32,35 +40,84 @@
 </header>
 
 <main>
-  <!-- ====================================================== ACCUEIL -->
+  <!-- ============================================================ ACCUEIL -->
   <section id="accueil" class="hero">
     <div class="wrap hero-in">
-      <p class="pill"><span class="dot"></span> Plateforme fondée et développée par Fazad Nassur</p>
-      <h1>Les maths, <span class="grad">ensemble</span>.</h1>
-      <p class="lead">Omnimath.dev est la maison de la communauté <b>Math Quiz Comores</b> : retrouve ton compte, regarde les statistiques des autres joueurs, défie un ami en ligne et grimpe dans le classement.</p>
-      <div class="hero-btns">
-        <button class="btn btn-main" type="button" data-ouvrir-compte>Rejoindre la communauté</button>
-        <a class="btn btn-ghost" href="#appli">Découvrir l'application</a>
+      <div class="hero-texte">
+        <p class="pill"><span class="dot"></span> Fondé et développé par Fazad Nassur · Comores</p>
+        <h1>Les maths, <span class="grad">ensemble</span>.</h1>
+        <p class="lead">Omnimath.dev réunit la communauté <b>Math Quiz Comores</b> : un seul compte, tes rangs, les statistiques des joueurs, des défis en ligne entre amis et des outils de calcul gratuits.</p>
+        <div class="hero-btns">
+          <a class="btn btn-main" href="#auth" data-visiteur>Rejoindre la communauté</a>
+          <a class="btn btn-ghost" href="#ecosysteme">Découvrir l'écosystème</a>
+        </div>
       </div>
-      <div class="stats" id="statsPubliques" aria-live="polite">
-        <div class="stat"><b id="sJoueurs">–</b><span>joueurs inscrits</span></div>
-        <div class="stat"><b id="sEnLigne">–</b><span>en ligne maintenant</span></div>
-        <div class="stat"><b id="sReponses">–</b><span>réponses données</span></div>
-        <div class="stat"><b id="sRecord">–</b><span>record de points de rang</span></div>
+      <div class="hero-logo"><img src="assets/logo-omnimath.webp" alt="Logo Omnimath : une chouette diplômée sur un livre, entourée de symboles mathématiques" width="420" height="427" /></div>
+    </div>
+    <div class="wrap">
+      <div class="stats" data-direct aria-live="polite">
+        <div class="stat"><b id="dJoueurs">–</b><span>joueurs inscrits</span></div>
+        <div class="stat"><b id="dEnLigne">–</b><span>en ligne maintenant</span></div>
+        <div class="stat"><b id="dReponses">–</b><span>réponses données</span></div>
+        <div class="stat"><b id="dRecord">–</b><span>record de points de rang</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================== MON ESPACE (connecté) -->
+  <!-- ============================================================ COMPTE : visiteur -->
+  <section id="authSection" class="section alt">
+    <div id="auth"></div>
+    <div class="wrap narrow">
+      <p class="kicker">Mon compte</p>
+      <h2>Connecte-toi avec ton compte de l'application</h2>
+      <div class="card" id="authVisiteur">
+        <div class="tabs small">
+          <button class="tab on" type="button" id="showLoginTab">Connexion</button>
+          <button class="tab" type="button" id="showRegisterTab">Inscription</button>
+        </div>
+        <div id="loginFormBox">
+          <form id="loginForm" class="form" novalidate>
+            <label>Adresse e-mail<input id="loginEmail" type="email" autocomplete="email" required></label>
+            <label>Mot de passe<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+            <label class="check"><input type="checkbox" id="loginRester" checked> Rester connecté sur cet appareil</label>
+            <button class="btn btn-main" type="submit">Me connecter</button>
+            <button class="lien" type="button" id="btnOubli">Mot de passe oublié ? E-mail oublié ? Clique ici</button>
+          </form>
+        </div>
+        <div id="registerFormBox" hidden>
+          <form id="registerForm" class="form" novalidate>
+            <label>Nom d'utilisateur<input id="regNom" maxlength="40" autocomplete="name" required></label>
+            <label>Île de résidence<select id="regIle" required></select></label>
+            <label>Adresse e-mail<input id="regEmail" type="email" autocomplete="email" required></label>
+            <div class="row2">
+              <label>Mot de passe (6 min.)<input id="regPassword" type="password" autocomplete="new-password" required></label>
+              <label>Confirmer<input id="regPassword2" type="password" autocomplete="new-password" required></label>
+            </div>
+            <button class="btn btn-main" type="submit">Créer mon compte</button>
+          </form>
+        </div>
+        <p class="msg" id="authMessage" role="status"></p>
+        <p class="note">C'est le même compte que dans l'application Math Quiz Comores : tu retrouves ta progression partout.</p>
+      </div>
+      <div class="card" id="verifPanel" hidden>
+        <h3>Confirme ton e-mail</h3>
+        <p>Un code à 6 chiffres a été envoyé à <b id="verifEmail"></b> (regarde aussi les courriers indésirables).</p>
+        <form id="verifForm" class="form" novalidate>
+          <label>Code de vérification<input id="verifCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+          <p class="msg" id="verifMessage" role="status"></p>
+          <button class="btn btn-main" type="submit">Valider</button>
+          <div class="btn-row"><button class="lien" type="button" id="verifRenvoi">Renvoyer le code</button><button class="lien" type="button" id="verifAnnuler">Annuler</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ MON ESPACE -->
   <section id="espace" class="section espace" hidden>
     <div class="wrap">
       <div class="espace-tete">
-        <div>
-          <p class="kicker">Mon espace</p>
-          <h2 id="espaceTitre">Bonjour</h2>
-          <p class="muted" id="espaceSous"></p>
-        </div>
-        <span class="badge-presence" id="badgeInvit" hidden></span>
+        <div><p class="kicker">Mon espace</p><h2 id="espaceTitre">Bonjour</h2><p class="muted" id="espaceSous"></p></div>
+        <span class="badge-presence" id="badgeInvit" hidden role="button" tabindex="0"></span>
       </div>
       <div class="tabs" role="tablist" id="tabsEspace">
         <button role="tab" data-tab="profil" class="tab on" type="button">Mon profil</button>
@@ -69,13 +126,25 @@
         <button role="tab" data-tab="reglages" class="tab" type="button">Mon compte</button>
       </div>
 
-      <!-- Profil -->
-      <div class="panel" id="tab-profil">
+      <div class="panel" data-panneau="profil">
+        <div class="card carte-appli" id="carteRang"></div>
         <div class="grid g2">
-          <div class="card" id="carteProfil"><p class="muted">Chargement…</p></div>
+          <div class="card">
+            <h3>Mes statistiques</h3>
+            <div class="kpis">
+              <div class="kpi"><b id="sNiveauProfil">1</b><span>niveau du profil</span></div>
+              <div class="kpi"><b id="sXp">0</b><span>XP</span></div>
+              <div class="kpi"><b id="sPrecision">—</b><span>précision</span></div>
+              <div class="kpi"><b id="sParties">0</b><span>parties</span></div>
+              <div class="kpi"><b id="sReponses">0</b><span>réponses</span></div>
+            </div>
+            <h4>Chapitres forts</h4><div class="chips" id="chapForts"></div>
+            <h4>Chapitres à retravailler</h4><div class="chips" id="chapFaibles"></div>
+          </div>
           <div class="card">
             <h3>Mes informations</h3>
-            <form id="formProfil" class="form" novalidate>
+            <p class="note alerte" id="alerteClasse" hidden>⚠ Renseigne ta classe : l'application s'en sert pour débloquer les activités et casse-tête qui te correspondent.</p>
+            <form id="profilForm" class="form" novalidate>
               <label>Nom d'utilisateur<input id="pNom" maxlength="40" autocomplete="name" required></label>
               <label>Ma classe<select id="pNiveau"></select></label>
               <label>Mon niveau<select id="pClasse"></select></label>
@@ -83,23 +152,17 @@
                 <label>Âge<input id="pAge" inputmode="numeric" maxlength="3"></label>
                 <label>Sexe<select id="pSexe"><option value="">—</option><option>Masculin</option><option>Féminin</option></select></label>
               </div>
-              <p class="note">Ta <b>classe</b> permet à l'application d'adapter les activités et les casse-tête. Elle est aussi utilisée pour tes duels.</p>
-              <p class="msg" id="msgProfil" role="status"></p>
+              <p class="msg" id="profilMessage" role="status"></p>
               <button class="btn btn-main" type="submit">Enregistrer</button>
             </form>
           </div>
         </div>
-        <div class="card" id="carteChapitres" hidden>
-          <h3>Mes chapitres</h3>
-          <div id="listeChapitres"></div>
-        </div>
       </div>
 
-      <!-- Joueurs -->
-      <div class="panel" id="tab-joueurs" hidden>
+      <div class="panel" data-panneau="joueurs" hidden>
         <div class="card">
           <h3>Trouver un joueur</h3>
-          <p class="muted">Cherche par prénom ou par identifiant (ex : id123456). Demande à ton ami son identifiant : il se trouve dans « Mon compte » sur l'application.</p>
+          <p class="muted">Cherche par prénom ou par identifiant (ex : id123456). Ton ami trouve le sien dans « Mon compte ».</p>
           <form id="formRecherche" class="searchbar" role="search">
             <input id="qJoueur" type="search" placeholder="Prénom ou identifiant" minlength="2" maxlength="30" autocomplete="off">
             <button class="btn btn-main" type="submit">Chercher</button>
@@ -112,40 +175,70 @@
         </div>
       </div>
 
-      <!-- Défis -->
-      <div class="panel" id="tab-defis" hidden>
+      <div class="panel" data-panneau="defis" hidden>
         <div class="card">
           <h3>Défier un joueur en ligne</h3>
-          <p class="muted">Envoie une invitation depuis l'onglet <b>Joueurs</b> (bouton « Défier »). Dès qu'elle est acceptée, une salle de duel est créée : vous ouvrez tous les deux l'application, elle vous y emmène et la partie se joue dans l'application.</p>
+          <p class="muted">Dans l'onglet <b>Joueurs</b>, appuie sur « Défier ». Quand l'invitation est acceptée, une salle de duel est créée : ouvrez tous les deux l'application, elle vous y emmène et la partie s'y joue.</p>
+          <button class="btn btn-ghost btn-sm" id="btnNotifs" type="button">🔔 M'avertir des défis (notifications)</button>
         </div>
         <div class="card"><h3>Invitations reçues</h3><div id="defisRecus" class="liste"></div></div>
         <div class="card"><h3>Invitations envoyées</h3><div id="defisEnvoyes" class="liste"></div></div>
       </div>
 
-      <!-- Réglages -->
-      <div class="panel" id="tab-reglages" hidden>
+      <div class="panel" data-panneau="reglages" hidden>
         <div class="grid g2">
           <div class="card">
             <h3>Mon identifiant</h3>
-            <p class="muted">C'est ce que tes amis utilisent pour te retrouver et te défier.</p>
-            <div class="idbox"><code id="monId">—</code><button class="btn btn-ghost btn-sm" id="copierId" type="button">Copier</button></div>
-            <dl class="infos" id="infosCompte"></dl>
+            <p class="muted">Tes amis l'utilisent pour te retrouver et te défier.</p>
+            <div class="idbox"><code id="monId">—</code><button class="btn btn-ghost btn-sm" id="copierIdBtn" type="button">Copier</button></div>
+            <dl class="infos">
+              <dt>E-mail</dt><dd><span id="profileEmail">—</span> <span id="profileEmailEtat" class="pastille-etat"></span></dd>
+              <dt>Île</dt><dd id="profileIle">—</dd>
+            </dl>
+            <button class="btn btn-ghost btn-sm" id="actualiserBtn" type="button">↻ Actualiser mes données</button>
+            <div id="verifEspace" hidden class="sous-bloc">
+              <p class="note">Ton e-mail n'est pas encore vérifié. Entre le code reçu :</p>
+              <form id="verifEspaceForm" class="searchbar">
+                <input id="verifEspaceCode" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" autocomplete="one-time-code">
+                <button class="btn btn-main" type="submit">Valider</button>
+              </form>
+              <button class="lien" type="button" id="verifEspaceRenvoi">Renvoyer le code</button>
+              <p class="msg" id="verifEspaceMessage" role="status"></p>
+            </div>
           </div>
           <div class="card">
             <h3>Changer mon mot de passe</h3>
-            <form id="formMdp" class="form" novalidate>
+            <form id="mdpForm" class="form" novalidate>
               <label>Mot de passe actuel<input id="mdpAncien" type="password" autocomplete="current-password"></label>
-              <label>Nouveau mot de passe (6 caractères minimum)<input id="mdpNouveau" type="password" autocomplete="new-password"></label>
-              <p class="msg" id="msgMdp" role="status"></p>
+              <label>Nouveau mot de passe (6 min.)<input id="mdpNouveau" type="password" autocomplete="new-password"></label>
+              <label>Confirmer<input id="mdpNouveau2" type="password" autocomplete="new-password"></label>
+              <p class="msg" id="mdpMessage" role="status"></p>
               <button class="btn btn-main" type="submit">Changer</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Changer mon e-mail</h3>
+            <form id="emailForm" class="form" novalidate>
+              <label>Nouvelle adresse<input id="emailNouveau" type="email" autocomplete="email"></label>
+              <label>Mot de passe<input id="emailMdp" type="password" autocomplete="current-password"></label>
+              <p class="msg" id="emailMessage" role="status"></p>
+              <button class="btn btn-main" type="submit">Changer</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Mon île</h3>
+            <form id="ileForm" class="form" novalidate>
+              <label>Île de résidence<select id="ileNouvelle"></select></label>
+              <p class="msg" id="ileMessage" role="status"></p>
+              <button class="btn btn-main" type="submit">Enregistrer</button>
             </form>
           </div>
         </div>
         <div class="card danger">
           <h3>Session et données</h3>
           <div class="btn-row">
-            <button class="btn btn-ghost" id="btnDeconnexion" type="button">Se déconnecter</button>
-            <button class="btn btn-danger" id="btnSupprimer" type="button">Supprimer mes données en ligne</button>
+            <button class="btn btn-ghost" id="logoutBtn" type="button">Se déconnecter</button>
+            <button class="btn btn-danger" id="supprimerBtn" type="button">Supprimer mes données en ligne</button>
           </div>
           <p class="note">La suppression efface ton profil du serveur (classement, statistiques en ligne). Ta progression reste sur ton téléphone.</p>
         </div>
@@ -153,100 +246,140 @@
     </div>
   </section>
 
-  <!-- ====================================================== QUI SOMMES-NOUS -->
-  <section id="nous" class="section alt">
+  <!-- ============================================================ QUI SOMMES-NOUS -->
+  <section id="nous" class="section">
     <div class="wrap">
       <p class="kicker">Qui sommes-nous</p>
       <h2>Un projet né aux Comores, pour les élèves comoriens</h2>
-      <p class="lead2">Omnimath.dev est une initiative éducative locale. Notre conviction : chaque élève, où qu'il soit sur les îles — Grande Comore, Anjouan, Mohéli, Mayotte ou en diaspora — mérite des outils modernes pour progresser en mathématiques, même avec une connexion limitée.</p>
+      <p class="lead2">Omnimath.dev est une initiative éducative locale. Notre conviction : chaque élève, où qu'il soit — Grande Comore, Anjouan, Mohéli, Mayotte ou en diaspora — mérite des outils modernes pour progresser en mathématiques, même avec une connexion limitée.</p>
       <div class="grid g3">
         <article class="card"><div class="ico">🎯</div><h3>Notre mission</h3><p>Rendre les mathématiques accessibles, motivantes et efficaces, de la primaire à l'université, en suivant les programmes utilisés aux Comores.</p></article>
-        <article class="card"><div class="ico">🌍</div><h3>Notre ancrage</h3><p>Conçu dans le contexte éducatif comorien : francs comoriens dans les problèmes, parcours par classe, fonctionnement sans connexion permanente.</p></article>
-        <article class="card"><div class="ico">🤝</div><h3>Notre communauté</h3><p>Les élèves ne progressent pas seuls : classement, statistiques ouvertes, défis entre amis et salles de classe avec le professeur.</p></article>
+        <article class="card"><div class="ico">🌍</div><h3>Notre ancrage</h3><p>Conçu dans le contexte comorien : francs comoriens dans les problèmes, parcours par classe, fonctionnement sans connexion permanente.</p></article>
+        <article class="card"><div class="ico">🤝</div><h3>Notre communauté</h3><p>On ne progresse pas seul : classement, statistiques ouvertes, défis entre amis et salles de classe avec le professeur.</p></article>
       </div>
       <div class="fondateur card">
         <div class="avatar" aria-hidden="true">FN</div>
-        <div>
-          <h3>Fazad Nassur — fondateur et développeur</h3>
-          <p>Omnimath.dev et l'application Math Quiz Comores sont fondés et développés par Fazad Nassur, aux Comores. Le projet évolue avec les retours des élèves et des enseignants : chaque message reçu est lu.</p>
-        </div>
+        <div><h3>Fazad Nassur — fondateur et développeur</h3><p>Omnimath.dev, l'application Math Quiz Comores et KoraStudio sont fondés et développés par Fazad Nassur, aux Comores. Le projet évolue avec les retours des élèves et des enseignants : chaque message reçu est lu.</p></div>
       </div>
       <ul class="valeurs">
         <li><b>100 % gratuit</b><span>Aucun abonnement, aucune publicité.</span></li>
-        <li><b>Hors ligne d'abord</b><span>S'entraîner sans connexion ; les fonctions en ligne en bonus.</span></li>
-        <li><b>Respect des données</b><span>Mots de passe protégés, jamais affichés ni partagés.</span></li>
+        <li><b>Hors ligne d'abord</b><span>S'entraîner sans connexion ; le reste en bonus.</span></li>
+        <li><b>Respect des données</b><span>Mots de passe chiffrés, jamais affichés.</span></li>
         <li><b>Open source</b><span>Le code de l'application est public sur GitHub.</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- ====================================================== APPLICATION -->
-  <section id="appli" class="section">
+  <!-- ============================================================ ÉCOSYSTÈME -->
+  <section id="ecosysteme" class="section alt">
     <div class="wrap">
-      <p class="kicker">L'application</p>
-      <h2>Math Quiz Comores, dans ta poche</h2>
-      <p class="lead2">Le site est ton espace de communauté. L'entraînement, les cours et les parties se font dans l'application mobile.</p>
-      <div class="grid g3">
-        <article class="card"><div class="ico">📚</div><h3>Cours et entraînement</h3><p>Chapitres du programme par classe, quiz avec correction détaillée et démonstrations.</p></article>
-        <article class="card"><div class="ico">🎯</div><h3>Activités et casse-tête</h3><p>Des défis propres à ta classe réelle, débloqués selon ton rang. Casse-tête en 3D animée bientôt.</p></article>
-        <article class="card"><div class="ico">🏆</div><h3>Rangs et trophées</h3><p>De Bronze à Leadership : progresse, gagne des badges et suis tes statistiques.</p></article>
-        <article class="card"><div class="ico">⚔️</div><h3>Duels et salles de classe</h3><p>Affronte un ami en ligne, ou rejoins la séance de ton professeur avec un code à 6 chiffres.</p></article>
-        <article class="card"><div class="ico">🧰</div><h3>Outils de calcul</h3><p>Atelier de calcul pas à pas, graphes, étude de fonctions, scanner d'énoncé, laboratoire 3D.</p></article>
-        <article class="card"><div class="ico">🦊</div><h3>Locky, ta mascotte</h3><p>Une mascotte qui t'encourage, te rappelle de réviser et évolue avec toi.</p></article>
-      </div>
-      <div class="hero-btns center">
-        <a class="btn btn-main" href="https://github.com/fazad-colab/MonQuizKivy" target="_blank" rel="noopener noreferrer">📱 Obtenir l'application (dépôt MonQuizKivy)</a>
+      <p class="kicker">Écosystème Omnimath</p>
+      <h2>Un seul univers, plusieurs outils</h2>
+      <p class="lead2">Omnimath.dev est la maison commune de nos produits. Chacun a son rôle, tous sont conçus par la même équipe aux Comores.</p>
+      <div class="grid" id="ecoCartes"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ RANGS -->
+  <section id="rangs" class="section">
+    <div class="wrap">
+      <p class="kicker">Rangs</p>
+      <h2>De Bronze à Leadership</h2>
+      <p class="lead2">Chaque bonne réponse te rapporte des points de rang (RP). Les paliers et les seuils sont les mêmes que dans l'application.</p>
+      <div class="onglets-rang" id="rangOnglets" role="tablist"></div>
+      <div class="grille-rang" id="rangGrille"></div>
+      <div class="card calc-rp">
+        <h3>Calculateur de points</h3>
+        <div class="row2">
+          <label>Mes RP actuels<input id="rpActuels" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+          <label>Rang visé<select id="rpCible"></select></label>
+        </div>
+        <div id="rpResultat" class="rp-resultat" aria-live="polite"></div>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================== COMMUNAUTÉ -->
-  <section id="communaute" class="section alt">
+  <!-- ============================================================ CLASSEMENT -->
+  <section id="classement" class="section alt">
     <div class="wrap">
-      <p class="kicker">Communauté</p>
-      <h2>Le classement des joueurs</h2>
-      <p class="lead2">Les 20 meilleurs joueurs. Connecte-toi pour regarder leurs statistiques et les défier.</p>
+      <p class="kicker">Classement</p>
+      <h2>Les meilleurs joueurs</h2>
+      <p class="lead2">Le top 20 en direct. Monte en rang dans l'application pour y entrer.</p>
       <div class="filtre">
-        <label for="filtreClasse">Filtrer par niveau</label>
-        <select id="filtreClasse"><option value="">Tous les niveaux</option></select>
+        <select id="classFiltre" aria-label="Filtrer par classe"><option value="">Toutes les classes</option></select>
+        <button class="btn btn-ghost btn-sm" id="classActualiser" type="button">↻ Actualiser</button>
+        <span class="muted small" id="classStatut"></span>
       </div>
-      <div class="card"><ol id="classement" class="classement" aria-live="polite"><li class="muted">Chargement…</li></ol></div>
-      <div class="encart" id="encartCo">
-        <div><b>Envie de défier un joueur ?</b><span>Crée ton compte gratuitement : tu pourras chercher un joueur, voir ses statistiques et l'inviter à une partie en ligne.</span></div>
-        <button class="btn btn-main" type="button" data-ouvrir-compte>Me connecter</button>
+      <div class="podium" id="classPodium"></div>
+      <div class="card"><div id="classListe" class="clas-liste" aria-live="polite"></div></div>
+      <p class="clas-info" id="classInfo"></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ OUTILS -->
+  <section id="outils" class="section">
+    <div class="wrap narrow">
+      <p class="kicker">Outils gratuits</p>
+      <h2>Calculatrice scientifique et convertisseur</h2>
+      <p class="lead2">Le même moteur de calcul que dans l'application : fonctions, constantes, mémoire, historique et conversion d'unités.</p>
+      <div class="calculatrice card" id="calculatrice" tabindex="0" aria-label="Calculatrice scientifique">
+        <div class="calc-ecran">
+          <div class="calc-haut"><button class="mode" id="calcMode" type="button" title="Changer l'unité d'angle">DEG</button><span id="calcMem">&nbsp;</span><span id="calcAns"></span></div>
+          <div class="calc-expr" id="calcExpr"></div>
+          <div class="calc-res" id="calcRes">0</div>
+        </div>
+        <div class="tabs small">
+          <button class="tab on" type="button" data-calc-onglet="calcClavier">Clavier</button>
+          <button class="tab" type="button" data-calc-onglet="calcFn">Fonctions</button>
+          <button class="tab" type="button" data-calc-onglet="calcConv">Convertisseur</button>
+          <button class="tab" type="button" data-calc-onglet="calcHistoP">Historique</button>
+        </div>
+        <div class="calc-panneau actif" id="calcClavier"><div class="calc-grille six" id="calcBase"></div></div>
+        <div class="calc-panneau" id="calcFn"><div id="calcFonctions"></div></div>
+        <div class="calc-panneau" id="calcConv">
+          <div class="form">
+            <label>Catégorie<select id="convCat"></select></label>
+            <div class="row2"><label>De<select id="convDe"></select></label><label>Vers<select id="convVers"></select></label></div>
+            <label>Valeur (vide = dernier résultat)<input id="convValeur" inputmode="decimal" placeholder="0"></label>
+            <div class="conv-sortie" id="convSortie">—</div>
+          </div>
+        </div>
+        <div class="calc-panneau" id="calcHistoP"><div id="calcHisto" class="liste"></div></div>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================== AIDE -->
-  <section id="aide" class="section">
+  <!-- ============================================================ AIDE -->
+  <section id="aide" class="section alt">
     <div class="wrap narrow">
       <p class="kicker">Aide</p>
       <h2>Questions fréquentes</h2>
       <div class="faq">
-        <details><summary>Comment créer mon compte ?</summary><p>Clique sur « Connexion », puis « Inscription ». Saisis ton nom, ton île, ton e-mail et un mot de passe. Un code à 6 chiffres t'est envoyé par e-mail pour confirmer ton adresse (pense à regarder les courriers indésirables).</p></details>
-        <details><summary>Je me connecte comment sur l'application ?</summary><p>Avec seulement ton adresse e-mail et ton mot de passe. Ta progression est récupérée automatiquement.</p></details>
-        <details><summary>J'ai oublié mon mot de passe ou mon e-mail</summary><p>Utilise « Mot de passe oublié ? » dans la fenêtre de connexion. Tu reçois un e-mail avec un bouton <b>Se connecter</b> (valable 10 minutes). Si tu as oublié ton e-mail, indique ton identifiant, ton nom et ton île. Par sécurité, le site répond toujours la même chose, que le compte existe ou non.</p></details>
-        <details><summary>Où trouver mon identifiant ?</summary><p>Ici dans « Mon espace → Mon compte », ou dans l'application, menu « Mon compte ». Il ressemble à <code>id123456</code>.</p></details>
-        <details><summary>Comment défier un ami ?</summary><p>Onglet « Joueurs » : cherche ton ami, puis « Défier ». Quand il accepte (sur le site ou dans l'application), une salle est créée. Ouvrez l'application : elle rejoint la salle et le défi commence.</p></details>
+        <details><summary>Comment créer mon compte ?</summary><p>Section « Mon compte » : onglet Inscription, avec ton nom, ton île, ton e-mail et un mot de passe. Un code à 6 chiffres t'est envoyé par e-mail pour confirmer ton adresse (regarde les courriers indésirables).</p></details>
+        <details><summary>Comment me connecter dans l'application ?</summary><p>Avec seulement ton adresse e-mail et ton mot de passe. Ta progression est récupérée automatiquement.</p></details>
+        <details><summary>J'ai oublié mon mot de passe ou mon e-mail</summary><p>Utilise « Mot de passe oublié ? » sous le formulaire de connexion. Tu reçois un e-mail avec un bouton <b>Se connecter</b> (valable 10 minutes). Si tu as oublié ton e-mail, indique ton identifiant, ton nom et ton île. Par sécurité, la réponse est toujours la même, que le compte existe ou non.</p></details>
+        <details><summary>Où trouver mon identifiant ?</summary><p>Dans « Mon espace → Mon compte », ou dans l'application, menu « Mon compte ». Il ressemble à <code>id123456</code>.</p></details>
+        <details><summary>Comment défier un ami ?</summary><p>Onglet « Joueurs » : cherche ton ami, puis « Défier ». Quand il accepte (sur le site ou dans l'application), une salle est créée. Ouvrez l'application : elle rejoint la salle et le duel commence.</p></details>
+        <details><summary>Que veulent dire les rangs et les RP ?</summary><p>Les RP sont des points de rang gagnés en répondant juste. Ils te font monter de Bronze I jusqu'à Leadership. Le calculateur de la section Rangs t'indique ce qu'il te manque pour le rang visé.</p></details>
         <details><summary>Qui peut voir mes statistiques ?</summary><p>Les joueurs connectés voient ton nom, ton niveau, ton grade et tes statistiques de jeu. Jamais ton e-mail, ton mot de passe ni ton âge.</p></details>
-        <details><summary>Pourquoi mes activités sont verrouillées dans l'application ?</summary><p>Ces modules dépendent de ta classe réelle. Renseigne-la dans « Mon profil » (ici ou dans l'application) pour les débloquer.</p></details>
-        <details><summary>Puis-je jouer sans Internet ?</summary><p>Oui : l'entraînement et les cours fonctionnent hors ligne. Les messages et classements déjà reçus restent consultables ; tout se met à jour dès que tu te reconnectes.</p></details>
+        <details><summary>Pourquoi mes activités sont verrouillées dans l'application ?</summary><p>Elles dépendent de ta classe réelle. Renseigne-la dans « Mes informations » (ici ou dans l'application) pour les débloquer.</p></details>
+        <details><summary>Puis-je m'entraîner sans Internet ?</summary><p>Oui. Les messages et classements déjà reçus restent consultables avec la mention « hors ligne », et tout se met à jour dès que tu te reconnectes.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================== CONTACT -->
-  <section id="contact" class="section alt">
+  <!-- ============================================================ CONTACT -->
+  <section id="contact" class="section">
     <div class="wrap">
       <p class="kicker">Contact</p>
       <h2>Écris-nous</h2>
       <div class="grid g2">
-        <form id="formContact" class="card form" novalidate>
-          <label>Ton nom<input id="cNom" maxlength="40" autocomplete="name"></label>
-          <label>Ton e-mail (pour te répondre)<input id="cEmail" type="email" maxlength="120" autocomplete="email"></label>
-          <label>Ton message<textarea id="cMsg" rows="5" maxlength="1500" required></textarea></label>
-          <p class="msg" id="msgContact" role="status"></p>
+        <form id="avisForm" class="card form" novalidate>
+          <label>Ton nom<input name="nom" maxlength="40" autocomplete="name"></label>
+          <label>Ton e-mail (pour te répondre)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+          <label>Ton message<textarea name="message" rows="5" maxlength="1500" required></textarea></label>
+          <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="msg" id="avisEtat" role="status"></p>
           <button class="btn btn-main" type="submit">Envoyer</button>
         </form>
         <div class="card">
@@ -256,7 +389,7 @@
             <li><a href="https://www.youtube.com/@Omnimath.14" target="_blank" rel="noopener noreferrer">🎥 YouTube — @Omnimath.14</a><span>Tutoriels et démonstrations.</span></li>
             <li><a href="https://www.fb.com/l/6lp1kJRRR" target="_blank" rel="noopener noreferrer">💬 Facebook</a><span>Actualités et discussions.</span></li>
             <li><a href="https://github.com/fazad-colab/MonQuizKivy" target="_blank" rel="noopener noreferrer">💻 GitHub — MonQuizKivy</a><span>Code de l'application.</span></li>
-            <li><a href="https://github.com/fazad-colab/MonQuizKivy/commits/v1.4.20" target="_blank" rel="noopener noreferrer">📈 Journal technique</a><span>Historique des mises à jour.</span></li>
+            <li><a href="https://github.com/fazad-colab/Korastudio" target="_blank" rel="noopener noreferrer">🛠️ GitHub — KoraStudio</a><span>Le studio de fichiers.</span></li>
           </ul>
         </div>
       </div>
@@ -268,64 +401,9 @@
   <div class="wrap">
     <p>© 2026 Omnimath.dev — Tous droits réservés.</p>
     <p class="muted">Développé aux Comores par Fazad Nassur</p>
-    <p class="muted small">Tes données : nom, île, e-mail, classe et statistiques de jeu servent uniquement au fonctionnement de la plateforme. Mots de passe stockés de façon chiffrée.</p>
+    <p class="muted small">Tes données (nom, île, e-mail, classe, statistiques de jeu) servent uniquement au fonctionnement de la plateforme. Mots de passe stockés de façon chiffrée.</p>
   </div>
 </footer>
-
-<!-- ====================================================== FENÊTRE COMPTE -->
-<div class="modal" id="modalCompte" hidden role="dialog" aria-modal="true" aria-labelledby="titreCompte">
-  <div class="modal-box">
-    <button class="modal-x" type="button" data-fermer aria-label="Fermer">✕</button>
-    <h2 id="titreCompte">Mon compte</h2>
-
-    <div id="ecranAuth">
-      <div class="tabs small">
-        <button class="tab on" type="button" data-auth="connexion">Connexion</button>
-        <button class="tab" type="button" data-auth="inscription">Inscription</button>
-      </div>
-      <form id="formConnexion" class="form" novalidate>
-        <label>Adresse e-mail<input id="lEmail" type="email" autocomplete="email" required></label>
-        <label>Mot de passe<input id="lMdp" type="password" autocomplete="current-password" required></label>
-        <label class="check"><input type="checkbox" id="lRester" checked> Rester connecté sur cet appareil</label>
-        <p class="msg" id="msgConnexion" role="status"></p>
-        <button class="btn btn-main" type="submit">Me connecter</button>
-        <button class="lien" type="button" id="btnOubli">Mot de passe oublié ? E-mail oublié ? Clique ici</button>
-      </form>
-      <form id="formInscription" class="form" hidden novalidate>
-        <label>Nom d'utilisateur<input id="iNom" maxlength="40" autocomplete="name" required></label>
-        <label>Île de résidence
-          <select id="iIle" required>
-            <option value="">— Choisir —</option>
-            <option value="Ngazidja">Grande Comore (Ngazidja)</option>
-            <option value="Ndzuani">Anjouan (Ndzuani)</option>
-            <option value="Mwali">Mohéli (Mwali)</option>
-            <option value="Maore">Mayotte (Maore)</option>
-            <option value="Autre">Autre (hors des Comores)</option>
-          </select>
-        </label>
-        <label>Adresse e-mail<input id="iEmail" type="email" autocomplete="email" required></label>
-        <label>Mot de passe (6 caractères minimum)<input id="iMdp" type="password" autocomplete="new-password" required></label>
-        <p class="msg" id="msgInscription" role="status"></p>
-        <button class="btn btn-main" type="submit">Créer mon compte</button>
-      </form>
-    </div>
-
-    <form id="formCode" class="form" hidden novalidate>
-      <p>Un code à 6 chiffres vient d'être envoyé à <b id="codeEmail"></b>.</p>
-      <label>Code de vérification<input id="codeVal" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
-      <p class="msg" id="msgCode" role="status"></p>
-      <button class="btn btn-main" type="submit">Valider</button>
-      <button class="lien" type="button" id="btnRenvoyer">Renvoyer le code</button>
-    </form>
-
-    <div id="ecranBienvenue" hidden>
-      <p>Compte créé ✔ Voici ton identifiant :</p>
-      <div class="idbox"><code id="idNouveau">—</code><button class="btn btn-ghost btn-sm" id="copierIdNouveau" type="button">Copier</button></div>
-      <p class="note">Garde-le : tes amis s'en servent pour te défier. Tu peux le retrouver dans « Mon espace ».</p>
-      <button class="btn btn-main" type="button" id="btnVersEspace">Aller à mon espace</button>
-    </div>
-  </div>
-</div>
 
 <!-- Mot de passe oublié -->
 <div class="modal" id="modalOubli" hidden role="dialog" aria-modal="true" aria-labelledby="titreOubli">
@@ -342,9 +420,7 @@
       <div id="oubliEmail" hidden>
         <label>Ton identifiant<input id="oId" placeholder="ex : id123456" autocapitalize="none"></label>
         <label>Ton nom (comme à l'inscription)<input id="oNom"></label>
-        <label>Ton île de résidence
-          <select id="oIle"><option value="">— Choisir —</option><option value="Ngazidja">Grande Comore (Ngazidja)</option><option value="Ndzuani">Anjouan (Ndzuani)</option><option value="Mwali">Mohéli (Mwali)</option><option value="Maore">Mayotte (Maore)</option><option value="Autre">Autre (hors des Comores)</option></select>
-        </label>
+        <label>Ton île de résidence<select id="oIle"></select></label>
       </div>
       <p class="msg" id="msgOubli" role="status"></p>
       <button class="btn btn-main" type="submit">Envoyer le lien de connexion</button>
@@ -354,13 +430,22 @@
 
 <!-- Fiche d'un joueur -->
 <div class="modal" id="modalJoueur" hidden role="dialog" aria-modal="true" aria-labelledby="titreJoueur">
-  <div class="modal-box large">
-    <button class="modal-x" type="button" data-fermer aria-label="Fermer">✕</button>
-    <div id="ficheJoueur"><p class="muted">Chargement…</p></div>
-  </div>
+  <div class="modal-box large"><button class="modal-x" type="button" data-fermer aria-label="Fermer">✕</button><div id="ficheJoueur"></div></div>
 </div>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<script src="script.js"></script>
+
+<script src="js/config.js"></script>
+<script src="js/dom.js"></script>
+<script src="js/api.js"></script>
+<script src="js/rangs.js"></script>
+<script src="js/classement.js"></script>
+<script src="js/outils.js"></script>
+<script src="js/ecosysteme.js"></script>
+<script src="js/compte.js"></script>
+<script src="js/joueurs.js"></script>
+<script src="js/avis.js"></script>
+<script src="js/interface.js"></script>
+<script src="js/demarrage.js"></script>
 </body>
 </html>
