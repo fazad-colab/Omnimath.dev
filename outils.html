@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr" data-ambiance="marine">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Outils | Omnimath.dev</title>
+  <meta name="description" content="Calculatrice scientifique gratuite et convertisseur d'unités, le même moteur que dans l'application." />
+  <meta name="author" content="Fazad Nassur" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://fazad-colab.github.io/omnimath/outils.html" />
+  <meta name="theme-color" content="#0F2A44" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fazad-colab.github.io/omnimath/outils.html" />
+  <meta property="og:title" content="Outils | Omnimath.dev" />
+  <meta property="og:description" content="Calculatrice scientifique gratuite et convertisseur d'unités, le même moteur que dans l'application." />
+  <meta property="og:image" content="https://fazad-colab.github.io/omnimath/assets/og-omnimath.png" />
+  <meta property="og:locale" content="fr_KM" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script>
+// Ambiance choisie : appliquée avant l'affichage pour éviter tout clignotement.
+(function(){try{var a=localStorage.getItem("omnimath_ambiance");if(["marine","cahier","tableau","arcade","iles"].indexOf(a)>-1)document.documentElement.setAttribute("data-ambiance",a)}catch(e){}})();
+</script>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+<a class="sr" href="#contenu">Aller au contenu</a>
+<div class="bandeau-serveur" id="bandeauServeur" hidden role="alert">Le serveur est injoignable pour le moment. Les pages publiques restent consultables ; réessaie dans un instant.</div>
+
+<header class="nav" id="haut">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html" aria-label="Omnimath.dev, accueil">
+      <img class="logo-img" src="assets/favicon.png" alt="" width="42" height="42" />
+      <span class="logo-txt"><b>OMNIMATH<i>.dev</i></b><small>Apprentissage mathématique innovant</small></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="ecosysteme.html">Écosystème</a>
+      <a href="rangs.html">Rangs</a>
+      <a href="classement.html">Classement</a>
+      <a href="outils.html">Outils</a>
+      <details class="plus">
+        <summary>Plus</summary>
+        <div class="plus-liste">
+          <a href="math-quiz.html">Math Quiz Comores</a>
+          <a href="korastudio.html">KoraStudio</a>
+          <a href="nous.html">Qui sommes-nous</a>
+          <a href="nouveautes.html">Nouveautés</a>
+          <a href="aide.html">Aide</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </details>
+    </nav>
+    <div class="nav-actions">
+      <span class="etat-serveur" data-etat="off" title="État du serveur"><i></i><span class="etat-texte">…</span></span>
+      <div class="ambiance-zone">
+        <button class="ambiance-bouton" id="ambianceBouton" type="button" aria-label="Changer l'ambiance du site" aria-expanded="false" aria-controls="ambianceMenu">🎨</button>
+        <div class="ambiance-menu" id="ambianceMenu" hidden>
+          <p>Choisis l'ambiance du site :</p>
+          <div data-ambiance-liste></div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btnCompte" type="button">Connexion</button>
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<main id="contenu">
+
+  <section class="page-tete">
+    <div class="wrap">
+      <span class="griffe" aria-hidden="true">√</span>
+      <h1>Calculatrice scientifique et convertisseur</h1>
+      <p class="lead">Le même moteur de calcul que dans l'application : fonctions, constantes, mémoire, historique et conversion d'unités.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+<div class="calculatrice card" id="calculatrice" tabindex="0" aria-label="Calculatrice scientifique">
+        <div class="calc-ecran">
+          <div class="calc-haut"><button class="mode" id="calcMode" type="button" title="Changer l'unité d'angle">DEG</button><span id="calcMem">&nbsp;</span><span id="calcAns"></span></div>
+          <div class="calc-expr" id="calcExpr"></div>
+          <div class="calc-res" id="calcRes">0</div>
+        </div>
+        <div class="tabs small">
+          <button class="tab on" type="button" data-calc-onglet="calcClavier">Clavier</button>
+          <button class="tab" type="button" data-calc-onglet="calcFn">Fonctions</button>
+          <button class="tab" type="button" data-calc-onglet="calcConv">Convertisseur</button>
+          <button class="tab" type="button" data-calc-onglet="calcHistoP">Historique</button>
+        </div>
+        <div class="calc-panneau actif" id="calcClavier"><div class="calc-grille six" id="calcBase"></div></div>
+        <div class="calc-panneau" id="calcFn"><div id="calcFonctions"></div></div>
+        <div class="calc-panneau" id="calcConv">
+          <div class="form">
+            <label>Catégorie<select id="convCat"></select></label>
+            <div class="row2"><label>De<select id="convDe"></select></label><label>Vers<select id="convVers"></select></label></div>
+            <label>Valeur (vide = dernier résultat)<input id="convValeur" inputmode="decimal" placeholder="0"></label>
+            <div class="conv-sortie" id="convSortie">—</div>
+          </div>
+        </div>
+        <div class="calc-panneau" id="calcHistoP"><div id="calcHisto" class="liste"></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grille">
+      <div>
+        <p><b>Omnimath.dev</b></p>
+        <p class="muted">Éducation aux Comores par le numérique — développé aux Comores par Fazad Nassur.</p>
+        <p class="muted small">Tes données (nom, île, e-mail, classe, statistiques de jeu) servent uniquement au fonctionnement de la plateforme. Mots de passe stockés de façon chiffrée.</p>
+      </div>
+      <div>
+        <h4>Le site</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="ecosysteme.html">Écosystème</a></li>
+          <li><a href="math-quiz.html">Math Quiz Comores</a></li>
+          <li><a href="korastudio.html">KoraStudio</a></li>
+          <li><a href="nouveautes.html">Nouveautés</a></li>
+          <li><a href="nous.html">Qui sommes-nous</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Communauté</h4>
+        <ul>
+          <li><a href="rangs.html">Rangs</a></li>
+          <li><a href="classement.html">Classement</a></li>
+          <li><a href="outils.html">Outils</a></li>
+          <li><a href="aide.html">Aide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bas">© 2026 Omnimath.dev — Tous droits réservés.</p>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript><div class="bandeau-serveur">JavaScript est désactivé : active-le pour te connecter. Tu peux quand même <a href="https://fazadnassur.pythonanywhere.com/mot-de-passe-oublie">récupérer ton compte ici</a>.</div></noscript>
+
+<script src="js/config.js?v=3"></script>
+<script src="js/dom.js?v=3"></script>
+<script src="js/api.js?v=3"></script>
+<script src="js/rangs.js?v=3"></script>
+<script src="js/classement.js?v=3"></script>
+<script src="js/compte.js?v=3"></script>
+<script src="js/outils.js?v=3"></script>
+<script src="js/interface.js?v=3"></script>
+<script src="js/ambiance.js?v=3"></script>
+<script src="js/demarrage.js?v=3"></script>
+<script>
+// Si un script n'a pas pu se charger (fichier absent du dossier js/, vieux cache…), on le dit clairement au lieu de laisser des boutons morts.
+window.addEventListener("load", function () {
+  var manque = ["Api", "Compte", "Direct", "Rangs"].filter(function (n) { try { return eval("typeof " + n) === "undefined"; } catch (e) { return true; } });
+  if (manque.length) {
+    var b = document.getElementById("bandeauServeur");
+    b.textContent = "Le site n'a pas chargé correctement (" + manque.join(", ") + "). Vide le cache du navigateur et recharge la page ; si cela continue, vérifie que le dossier js/ est bien publié.";
+    b.hidden = false;
+  }
+});
+</script>
+</body>
+</html>

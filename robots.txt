@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /compte.html
+Sitemap: https://fazad-colab.github.io/omnimath/sitemap.xml
