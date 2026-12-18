@@ -37,7 +37,8 @@ const Compte = (function () {
     montrer("espace", connecte);
     texte("btnCompte", connecte ? "Mon espace" : "Connexion");
     document.querySelectorAll("[data-visiteur]").forEach(function (e) { e.hidden = connecte; });
-    if (!connecte) return;
+    document.querySelectorAll("[data-connecte]").forEach(function (e) { e.hidden = !connecte; });
+    if (!connecte || !$("espace")) return;      // les autres pages n'ont que l'en-tête à mettre à jour
     texte("espaceTitre", "Bonjour " + compte.nom);
     texte("espaceSous", (compte.niveau ? "Classe : " + compte.niveau : "Classe non renseignée") + " · Île : " + (compte.ile || "—"));
     majCarteRang();
@@ -274,6 +275,14 @@ const Compte = (function () {
 
   // ---------------------------------------------------------------- démarrage
   async function demarrer() {
+    // Pages sans formulaires (accueil, rangs, classement…) : seulement l'état de connexion dans l'en-tête
+    if (!$("loginForm")) {
+      $("btnCompte").addEventListener("click", function () { window.location.href = "compte.html" + (compte ? "#espace" : "#auth"); });
+      document.addEventListener("session-expiree", function () { sortir(""); });
+      rafraichir();
+      if (Api.connecte()) await chargerMoi();
+      return;
+    }
     remplirOptions($("regIle"), ILES, "Choisir", NOMS_ILES);
     remplirOptions($("ileNouvelle"), ILES, "Choisir", NOMS_ILES);
     remplirOptions($("oIle"), ILES, "— Choisir —", NOMS_ILES);

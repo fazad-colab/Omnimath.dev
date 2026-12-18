@@ -100,7 +100,7 @@ const Classement = (function () {
     } else if (Api.connecte()) {
       info.textContent = "Tu n'es pas encore dans le top 20 : continue de monter en rang dans l'appli.";
     } else {
-      info.innerHTML = 'Connecte-toi (rubrique <a href="#auth" class="lien">Compte</a>) pour te voir dans le classement.';
+      info.innerHTML = 'Connecte-toi (page <a href="compte.html#auth" class="lien">Mon compte</a>) pour te voir dans le classement.';
     }
   }
 

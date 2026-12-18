@@ -1,5 +1,10 @@
 // Journal des nouveautés : AJOUTE une entrée en haut de la liste à chaque mise à jour (rien d'autre à modifier).
 const NOUVEAUTES = [
+  { version: "Site 2.0", titre: "Une nouvelle interface, en plusieurs pages", points: [
+    "Le site est découpé en pages : accueil, écosystème, rangs, classement, outils, aide, contact et ton compte.",
+    "Cinq ambiances au choix, dont Cahier, Tableau noir, Arcade et Carte des îles : ton choix est gardé sur cet appareil.",
+    "Nouvel onglet « Mes solutions » dans ton compte : suis la relecture de tes solutions et lis la réponse de l'équipe.",
+    "Rien ne change pour ton compte : c'est toujours le même que dans l'application."] },
   { version: "1.7", titre: "Ta classe, ton parcours", points: [
     "Activités et casse-tête propres à ta classe réelle, du CP à la 3ème année (verrouillés tant que ta classe n'est pas renseignée).",
     "Les activités se débloquent selon ton rang ; casse-tête en 3D animée bientôt.",

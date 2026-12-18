@@ -1,10 +1,10 @@
 // Section « Écosystème » : MODIFIE cette liste pour mettre à jour le site (rien d'autre à toucher).
 const ECOSYSTEME = [
-  { icone: "📱", nom: "Math Quiz Comores", type: "Application mobile",
+  { image: "assets/logo-mathquiz.webp", nu: true, nom: "Math Quiz Comores", type: "Application mobile",
     texte: "L'application d'apprentissage des mathématiques, de la primaire à l'université.",
     points: ["Cours et quiz corrigés, par classe", "Activités et casse-tête propres à ta classe réelle", "Rangs, trophées et mascotte Locky",
              "Duels en ligne et salles de classe avec le professeur", "Atelier de calcul, graphes, scanner d'énoncé", "Fonctionne aussi hors ligne"],
-    liens: [{ t: "Obtenir l'application", u: "https://github.com/fazad-colab/MonQuizKivy" }] },
+    liens: [{ t: "Présentation et installation", u: "math-quiz.html", interne: true }, { t: "Code sur GitHub", u: "https://github.com/fazad-colab/MonQuizKivy" }] },
   { image: "assets/logo-korastudio.webp", nom: "KoraStudio", type: "Application Android · v2.1",
     texte: "Le studio de création de fichiers de l'écosystème Omnimath : tu traites tes images, documents et médias depuis ton téléphone.",
     points: ["Traitement d'images (PNG, JPG, WEBP, TIFF, GIF), de PDF, d'audio et de vidéo (MP4, MKV, MP3…)",
@@ -13,7 +13,7 @@ const ECOSYSTEME = [
              "Historique des opérations, même pour les formats sans métadonnées (BMP, ICO, TGA…)",
              "Formats modernes HEIC/AVIF et extraction d'images d'une vidéo (options)",
              "Image de fond personnalisable depuis la galerie"],
-    liens: [{ t: "Voir le projet KoraStudio", u: "https://github.com/fazad-colab/Korastudio" }], sombre: true },
+    liens: [{ t: "Présentation et installation", u: "korastudio.html", interne: true }, { t: "Code sur GitHub", u: "https://github.com/fazad-colab/Korastudio" }], sombre: true },
   { icone: "⚔️", nom: "Arène Mathématique", type: "Jeu web (PWA) · v0.1 en développement",
     texte: "Un duel tactique au tour par tour où chaque coup obéit à une loi mathématique : domaines de définition, conditions d'existence, convergence, ℝ contre ℂ.",
     points: ["Trois modes : Solo, Duo (toi + 1 IA contre 2 IA) et Équipe (toi + 2 IA contre 3 IA)",
@@ -35,7 +35,7 @@ const ECOSYSTEME = [
   ECOSYSTEME.forEach(function (p) {
     zone.append(h("article", { class: "card eco" },
       h("span", { class: "tag" }, p.type),
-      p.image ? h("div", { class: "eco-logo" + (p.sombre ? " sombre" : "") }, h("img", { src: p.image, alt: "Logo " + p.nom, loading: "lazy" })) : h("div", { class: "ico" }, p.icone),
+      p.image ? h("div", { class: "eco-logo" + (p.sombre ? " sombre" : "") + (p.nu ? " nu" : "") }, h("img", { src: p.image, alt: "Logo " + p.nom, loading: "lazy" })) : h("div", { class: "ico" }, p.icone),
       h("h3", null, p.nom), h("p", null, p.texte),
       p.points.length ? h("ul", null, p.points.map(function (x) { return h("li", null, x); })) : null,
       h("div", { class: "btn-row" }, p.liens.length ? p.liens.map(function (l) {

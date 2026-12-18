@@ -289,7 +289,7 @@ const Outils = (function () {
 
     document.querySelectorAll("[data-calc-onglet]").forEach(function (b) {
       b.addEventListener("click", function () {
-        document.querySelectorAll("[data-calc-onglet]").forEach(function (x) { x.classList.toggle("actif", x === b); });
+        document.querySelectorAll("[data-calc-onglet]").forEach(function (x) { x.classList.toggle("actif", x === b); x.classList.toggle("on", x === b); });
         document.querySelectorAll(".calc-panneau").forEach(function (p) { p.classList.toggle("actif", p.id === b.dataset.calcOnglet); });
         if (b.dataset.calcOnglet === "calcConv") convertir();
       });
