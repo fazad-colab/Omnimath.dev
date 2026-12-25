@@ -22,9 +22,9 @@ const Solutions = (function () {
         h("b", null, s.titre || "Solution sans titre"),
         h("span", { class: "st st-" + statut }, STATUTS[statut])),
       h("p", { class: "muted small sans-marge" },
-        [NIVEAUX_SOL[s.niveau] || "", date(s.maj), s.votes ? "👍 " + s.votes : ""].filter(Boolean).join(" · ")),
+        [NIVEAUX_SOL[s.niveau] || "", date(s.maj), s.votes ? "Votes : " + s.votes : ""].filter(Boolean).join(" · ")),
       s.note ? h("blockquote", { class: "sol-note" }, h("small", null, "Réponse de l'équipe"), s.note) : null,
-      s.a_reclamer ? h("p", { class: "note alerte" }, "🎁 Une récompense t'attend : réclame-la dans l'application.") : null);
+      s.a_reclamer ? h("p", { class: "note alerte" }, "Une récompense t'attend : réclame-la dans l'application.") : null);
   }
 
   async function charger() {

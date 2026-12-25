@@ -65,7 +65,7 @@ const Rangs = (function () {
 
   // emblème de secours quand l'image n'existe pas
   function emblemeHtml(r, taille) {
-    const txt = r.niveau ? ROMAIN[r.niveau - 1] : "★";
+    const txt = r.niveau ? ROMAIN[r.niveau - 1] : "MAX";
     return '<span class="emblem" style="--c:' + r.couleur + ';width:' + taille + 'px;height:' + taille + 'px;font-size:' +
       Math.round(taille * 0.32) + 'px">' + txt + "</span>";
   }
@@ -127,7 +127,7 @@ const PageRangs = (function () {
         '<div class="carte-rang-nom">' + r.nom + "</div>" +
         '<div class="carte-rang-titre">' + r.titre + "</div>" +
         '<div class="carte-rang-pts">dès ' + r.debut + " RP</div>" +
-        '<div class="carte-rang-etat">' + (etat === " actuel" ? "◉ ton rang" : (etat === " franchi" ? "✔ franchi" : (etat === " verrouille" ? "🔒" : "&nbsp;"))) + "</div></div>";
+        '<div class="carte-rang-etat">' + (etat === " actuel" ? "◉ ton rang" : (etat === " franchi" ? "franchi" : (etat === " verrouille" ? "verrouillé" : "&nbsp;"))) + "</div></div>";
     }).join("");
   }
 
@@ -142,7 +142,7 @@ const PageRangs = (function () {
       Rangs.jaugeHtml(d.pourcent, d.rang.couleur, 20) +
       '<div class="rp-ligne"><span>Avancement</span><b>' + d.dansRang + " / " + d.seuil + " RP</b></div>" +
       '<div class="rp-ligne"><span>Pour atteindre ' + visee.nom + "</span><b>" +
-      (manque ? manque + " RP (≈ " + Math.ceil(manque / 2) + " bonnes réponses)" : "déjà atteint ✔") + "</b></div>";
+      (manque ? manque + " RP (≈ " + Math.ceil(manque / 2) + " bonnes réponses)" : "déjà atteint ") + "</b></div>";
   }
 
   function demarrer() {

@@ -1,8 +1,13 @@
 // Journal des nouveautés : AJOUTE une entrée en haut de la liste à chaque mise à jour (rien d'autre à modifier).
 const NOUVEAUTES = [
+  { version: "Décembre 2026", titre: "Les applications à jour", points: [
+    "Arène Mathématique passe en version 1.5.5.",
+    "KoraStudio 1.13.45 : Mes documents, dossiers administratifs et signature, FFmpeg intégré.",
+    "Math Quiz Comores 1.9.0 : liens de téléchargement ajoutés sur le site.",
+    "Nouvelles pages : confidentialité, sécurité, conditions d'utilisation et publication."] },
   { version: "Site 2.0", titre: "Une nouvelle interface, en plusieurs pages", points: [
     "Le site est découpé en pages : accueil, écosystème, rangs, classement, outils, aide, contact et ton compte.",
-    "Cinq ambiances au choix, dont Cahier, Tableau noir, Arcade et Carte des îles : ton choix est gardé sur cet appareil.",
+    "Quatre ambiances au choix : Omnimath, Cahier, Tableau noir et Arcade : ton choix est gardé sur cet appareil.",
     "Nouvel onglet « Mes solutions » dans ton compte : suis la relecture de tes solutions et lis la réponse de l'équipe.",
     "Rien ne change pour ton compte : c'est toujours le même que dans l'application."] },
   { version: "1.7", titre: "Ta classe, ton parcours", points: [

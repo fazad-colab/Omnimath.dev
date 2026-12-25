@@ -61,7 +61,7 @@ const Classement = (function () {
     const idx = Rangs.indexDepuisNom(l.grade);
     const r = Rangs.liste[idx];
     return '<div class="podium-carte p' + l.pos + (l.moi ? " moi" : "") + '" style="--c:' + r.couleur + '">' +
-      '<div class="podium-pos">' + ["", "🥇", "🥈", "🥉"][l.pos] + "</div>" +
+      '<div class="podium-pos">' + ["", "1er", "2e", "3e"][l.pos] + "</div>" +
       '<div class="podium-badge">' + Rangs.badgeHtml(idx, 72) + "</div>" +
       '<div class="podium-nom">' + echapper(l.nom) + (l.moi ? ' <span class="toi">(toi)</span>' : "") + "</div>" +
       '<div class="podium-rang">' + echapper(l.grade) + "</div>" +

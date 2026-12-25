@@ -153,7 +153,7 @@ const Compte = (function () {
       verification = true;
       $("verifEmail").textContent = corps.email;
       rafraichir();
-      return message("verifMessage", "Compte créé ✔ Ton identifiant : " + r.data.identifiant + " (note-le). Entre le code reçu par e-mail.", true);
+      return message("verifMessage", "Compte créé Ton identifiant : " + r.data.identifiant + " (note-le). Entre le code reçu par e-mail.", true);
     }
     await chargerMoi();
     toast("Compte créé ! Ton identifiant : " + r.data.identifiant);
@@ -211,7 +211,7 @@ const Compte = (function () {
     message(idMsg, "Envoi…", true);
     const r = await Api.post(chemin, corps);
     if (!r.ok) return message(idMsg, r.message || "Modification impossible.", false);
-    message(idMsg, r.data.message || "C'est fait ✔", true);
+    message(idMsg, r.data.message || "C'est fait ", true);
     if (succes) succes(r);
   }
 
@@ -221,7 +221,7 @@ const Compte = (function () {
       const corps = { nom: $("pNom").value.trim(), niveau_utilisateur: $("pNiveau").value, classe_utilisateur: $("pClasse").value, age: $("pAge").value.trim(), sexe: $("pSexe").value };
       if (corps.nom.length < 2) return message("profilMessage", "Entre ton nom (2 caractères minimum).", false);
       changer("/api/compte/profil", corps, "profilMessage", function (r) {
-        message("profilMessage", "Profil enregistré ✔ L'application le reçoit à ta prochaine connexion.", true);
+        message("profilMessage", "Profil enregistré L'application le reçoit à ta prochaine connexion.", true);
         memoriser(r.data.compte);
       });
     });
@@ -232,7 +232,7 @@ const Compte = (function () {
       if (nouveau !== $("mdpNouveau2").value) return message("mdpMessage", "Les deux mots de passe sont différents.", false);
       changer("/api/compte/mot_de_passe", { ancien: $("mdpAncien").value, nouveau: nouveau }, "mdpMessage", function () {
         e.target.reset();
-        message("mdpMessage", "Mot de passe modifié ✔ Tes autres appareils sont déconnectés.", true);
+        message("mdpMessage", "Mot de passe modifié Tes autres appareils sont déconnectés.", true);
       });
     });
     $("emailForm").addEventListener("submit", function (e) {
@@ -252,7 +252,7 @@ const Compte = (function () {
       $("verifEspaceCode").value = "";
       message("verifEspaceMessage", "", true);
       memoriser(r.data.compte);
-      toast("E-mail vérifié ✔");
+      toast("E-mail vérifié ");
     });
     $("verifEspaceRenvoi").addEventListener("click", async function () {
       const r = await Api.post("/api/renvoyer_code", {});

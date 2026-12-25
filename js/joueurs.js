@@ -16,10 +16,10 @@ const Joueurs = (function () {
     return h("div", { class: "ligne" },
       h("span", { class: "rond" + (j.en_ligne ? " on" : "") }, initiales(j.nom)),
       h("div", { class: "qui" }, h("b", null, j.nom + (c ? " (toi)" : "")),
-        h("span", null, [j.grade, j.niveau || j.classe, j.en_ligne ? "🟢 en ligne" : "dernière connexion " + j.derniere_connexion].filter(Boolean).join(" · "))),
+        h("span", null, [j.grade, j.niveau || j.classe, j.en_ligne ? "en ligne" : "dernière connexion " + j.derniere_connexion].filter(Boolean).join(" · "))),
       h("div", { class: "acts" },
         h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: function () { ouvrirFiche(j.identifiant); } }, "Statistiques"),
-        c ? null : h("button", { class: "btn btn-main btn-sm", type: "button", onclick: function (e) { defier(j, e.currentTarget); } }, "⚔️ Défier")));
+        c ? null : h("button", { class: "btn btn-main btn-sm", type: "button", onclick: function (e) { defier(j, e.currentTarget); } }, "Défier")));
   }
 
   async function chargerEnLigne() {
@@ -57,13 +57,13 @@ const Joueurs = (function () {
     zone.append(
       h("div", { class: "ligne sans-cadre" }, badge,
         h("div", { class: "qui" }, h("h2", { id: "titreJoueur", class: "sans-marge" }, j.nom),
-          h("span", null, [j.niveau || j.classe, j.en_ligne ? "🟢 en ligne" : "dernière connexion " + j.derniere_connexion].filter(Boolean).join(" · ")))),
+          h("span", null, [j.niveau || j.classe, j.en_ligne ? "en ligne" : "dernière connexion " + j.derniere_connexion].filter(Boolean).join(" · ")))),
       h("p", { class: "mt" }, h("span", { class: "grade", style: "background:" + rg.couleur }, j.grade), " ", h("span", { class: "muted" }, rg.titre + " · niveau " + j.niveau_profil + " · " + nombre(j.points_rang) + " RP")),
       h("div", { class: "kpis" }, kpi(nombre(j.parties), "parties"), kpi(j.precision + " %", "précision"), kpi(nombre(j.serie_jours), "jours de suite"),
         kpi(nombre(j.bonnes), "bonnes réponses"), kpi(nombre(j.total), "réponses"), kpi(j.identifiant, "identifiant")),
       h("h3", { class: "mt" }, "Chapitres travaillés"), chap,
       j.identifiant === moi() ? null : h("div", { class: "btn-row mt" },
-        h("button", { class: "btn btn-main", type: "button", onclick: function (e) { defier(j, e.currentTarget); } }, "⚔️ Défier " + j.nom)));
+        h("button", { class: "btn btn-main", type: "button", onclick: function (e) { defier(j, e.currentTarget); } }, "Défier " + j.nom)));
     badge.innerHTML = Rangs.badgeHtml(idx, 56);
     listeChapitres(chap, j.stats_chapitres);
   }
@@ -100,8 +100,8 @@ const Joueurs = (function () {
     if (!r.ok) return;
     invitations = r.data.invitations;
     invitations.forEach(function (i) {
-      if (i.sens === "recue" && i.statut === "attente" && !vus.has(i.id)) { vus.add(i.id); if (!premier) notifier("⚔️ " + i.joueur_nom + " te défie !"); }
-      if (i.sens === "envoyee" && i.statut === "accepte" && !vus.has("a" + i.id)) { vus.add("a" + i.id); if (!premier) notifier("✅ " + i.joueur_nom + " a accepté ton défi ! Ouvre l'application."); }
+      if (i.sens === "recue" && i.statut === "attente" && !vus.has(i.id)) { vus.add(i.id); if (!premier) notifier("" + i.joueur_nom + " te défie !"); }
+      if (i.sens === "envoyee" && i.statut === "accepte" && !vus.has("a" + i.id)) { vus.add("a" + i.id); if (!premier) notifier("" + i.joueur_nom + " a accepté ton défi ! Ouvre l'application."); }
     });
     dessinerDefis(r.data.a_repondre);
   }
@@ -109,7 +109,7 @@ const Joueurs = (function () {
   function dessinerDefis(aRepondre) {
     const b = $("badgeInvit"), n = $("nbDefis");
     b.hidden = !aRepondre; n.hidden = !aRepondre;
-    if (aRepondre) { b.textContent = "⚔️ " + aRepondre + (aRepondre > 1 ? " défis" : " défi") + " à relever"; n.textContent = aRepondre; }
+    if (aRepondre) { b.textContent = "" + aRepondre + (aRepondre > 1 ? " défis" : " défi") + " à relever"; n.textContent = aRepondre; }
     remplir("defisRecus", invitations.filter(function (i) { return i.sens === "recue"; }), "Aucune invitation reçue.");
     remplir("defisEnvoyes", invitations.filter(function (i) { return i.sens === "envoyee"; }), "Tu n'as défié personne pour l'instant.");
   }

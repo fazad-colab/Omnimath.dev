@@ -33,7 +33,7 @@ function remplirOptions(select, valeurs, vide, noms) {
 }
 async function copier(texte) {
   if (!texte) return;
-  try { await navigator.clipboard.writeText(texte); toast("Copié ✔"); }
+  try { await navigator.clipboard.writeText(texte); toast("Copié "); }
   catch (e) { window.prompt("Copie ceci :", texte); }
 }
 // évite les doubles clics pendant une requête

@@ -1,4 +1,4 @@
-// Ambiances du site (Omnimath, Cahier, Tableau noir, Arcade, Carte des îles) et page de maths interactive de l'accueil.
+// Ambiances du site (Omnimath, Cahier, Tableau noir, Arcade) et page de maths interactive de l'accueil.
 // Le choix est gardé dans le navigateur ; sans stockage disponible, le site reste simplement en ambiance Omnimath.
 const Ambiance = (function () {
   const CLE = "omnimath_ambiance";
@@ -6,8 +6,7 @@ const Ambiance = (function () {
     { v: "marine", nom: "Omnimath", couleur: "#0F2A44" },
     { v: "cahier", nom: "Cahier", couleur: "#F6F1E4" },
     { v: "tableau", nom: "Tableau noir", couleur: "#1D3832" },
-    { v: "arcade", nom: "Arcade", couleur: "#F1ECFF" },
-    { v: "iles", nom: "Carte des îles", couleur: "#0E5A62" }
+    { v: "arcade", nom: "Arcade", couleur: "#F1ECFF" }
   ];
   const valide = function (v) { return LISTE.some(function (a) { return a.v === v; }); };
   let courante = document.documentElement.dataset.ambiance || "marine";
@@ -57,7 +56,7 @@ const Feuilles = (function () {
       e.preventDefault();
       const v = champ.value.trim().replace(",", ".").replace(/^x\s*=\s*/i, "");
       if (!v) { note.className = "f-note ko"; note.textContent = "Écris ta réponse pour x, puis demande la correction."; return; }
-      if (Number(v) === 5) { note.className = "f-note"; note.textContent = "Bien joué ✔ Vérification : 3 × 5 + 5 = 20."; }
+      if (Number(v) === 5) { note.className = "f-note"; note.textContent = "Bien joué Vérification : 3 × 5 + 5 = 20."; }
       else { note.className = "f-note ko"; note.textContent = "Vérifie ton calcul : 3x = 20 − 5."; }
     });
   }
@@ -109,7 +108,7 @@ const Feuilles = (function () {
           cases.forEach(function (x) { x.disabled = true; });
           serie++; rp += 10; pct += 8;
           let msg = "Bonne réponse ! +10 RP" + (serie > 1 ? " · série de " + serie : "");
-          if (pct >= 100) { pct = 12; msg = "Rang suivant atteint ! 🎉"; }
+          if (pct >= 100) { pct = 12; msg = "Rang suivant atteint ! "; }
           note.textContent = msg;
           majBarre();
           setTimeout(function () { question(); note.textContent = ""; }, 900);
