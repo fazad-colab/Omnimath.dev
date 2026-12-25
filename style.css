@@ -65,17 +65,6 @@
   --motif-taille:26px 26px;
 }
 /* ---------- ambiance 5 : Carte des îles ---------- */
-[data-ambiance="iles"]{
-  color-scheme:dark;
-  --bg:#0E5A62;--bg-alt:#0B4E55;--bar:#093F45;--surface:#11676F;--surface-2:#167A84;--line:rgba(246,241,228,.32);--line-strong:rgba(246,241,228,.65);
-  --ink:#F6F1E4;--ink-2:#CBE5E1;--link:#F6F1E4;
-  --btn:#F6F1E4;--btn-ink:#0F2A44;--btn-hover:#FFFFFF;--btn-edge:0 0 0 0 transparent;
-  --good:#BDE8A8;--bad:#FFC4BB;--reward:#FFC96B;--on-reward:#0F2A44;
-  --focus:#FFC96B;--input:#0B4E55;
-  --r-card:18px;--r-btn:999px;--bord-card:2px dotted var(--line);--ombre:none;
-  --motif:radial-gradient(rgba(246,241,228,.1) 1.4px,transparent 1.6px);
-  --motif-taille:24px 24px;
-}
 
 /* ---------- base ---------- */
 *{box-sizing:border-box}
@@ -106,7 +95,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--surface-2
 .bandeau-serveur{background:var(--reward);color:var(--on-reward);text-align:center;padding:9px 16px;font-size:.9rem;font-weight:600}
 .bandeau-serveur a{color:inherit}
 .nav{position:sticky;top:0;z-index:40;background:var(--bar);border-bottom:var(--bord-card);border-bottom-style:solid}
-[data-ambiance="tableau"] .nav,[data-ambiance="iles"] .nav{border-bottom-style:dashed}
+[data-ambiance="tableau"] .nav{border-bottom-style:dashed}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex-shrink:0}
 .logo-img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#F6F1E4}
@@ -259,11 +248,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 .amb[data-v="cahier"] i{background:repeating-linear-gradient(#F6F1E4 0 4px,#B9C7DD 4px 5px)}
 .amb[data-v="tableau"] i{background:#1D3832}
 .amb[data-v="arcade"] i{background:linear-gradient(135deg,#F1ECFF 50%,#7B4FD6 50%)}
-.amb[data-v="iles"] i{background:radial-gradient(circle at 50% 50%,#F6F1E4 2px,transparent 3px) 0 0/8px 8px,#0E5A62}
 
 .feuille{display:none;position:relative;width:100%;max-width:470px;margin-inline:auto;min-height:340px;padding:26px 26px 22px;border-radius:12px}
 [data-ambiance="marine"] .f-cahier,[data-ambiance="cahier"] .f-cahier,
-[data-ambiance="tableau"] .f-tableau,[data-ambiance="arcade"] .f-arcade,[data-ambiance="iles"] .f-iles{display:block;animation:retourne .5s cubic-bezier(.2,.8,.2,1)}
+[data-ambiance="tableau"] .f-tableau,[data-ambiance="arcade"] .f-arcade{display:block;animation:retourne .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes retourne{from{opacity:0;transform:perspective(900px) rotateY(-14deg) translateY(10px)}to{opacity:1;transform:none}}
 .feuille button,.feuille input{font-family:inherit}
 
@@ -312,19 +300,6 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 .f-arcade .f-note{font:800 1rem var(--f-body);text-align:center;margin:20px 0 0;min-height:1.5em;color:#5C4E8F}
 
 /* Carte des îles : parcours en pointillés */
-.f-iles{background:#0A464C;color:#F6F1E4;border:2px dotted rgba(246,241,228,.45);border-radius:20px;box-shadow:0 22px 40px -18px rgba(0,0,0,.5)}
-.f-iles .f-entete{font:400 .98rem var(--f-body);color:#CBE5E1;margin:0 0 6px}
-.f-iles svg{display:block;width:100%;height:auto;overflow:visible}
-.f-iles .f-chemin{fill:none;stroke:#F6F1E4;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;opacity:.85}
-.f-iles .f-noeud{cursor:pointer}
-.f-iles .f-noeud circle{fill:#F6F1E4;stroke:#F6F1E4;stroke-width:3;transition:r .2s}
-.f-iles .f-noeud text{font:800 18px var(--f-body);fill:#0F2A44;text-anchor:middle;dominant-baseline:central}
-.f-iles .f-noeud:hover circle,.f-iles .f-noeud:focus-visible circle{r:25}
-.f-iles .f-noeud[aria-pressed="true"] circle{fill:#0A464C;stroke:#F6F1E4;stroke-width:4}
-.f-iles .f-noeud[aria-pressed="true"] text{fill:#F6F1E4}
-.f-iles .f-noeud:focus-visible{outline:0}
-.f-iles .f-note{font:700 1.15rem/1.35 var(--f-display);margin:8px 0 0;min-height:3em}
-.f-iles .f-note small{display:block;font:400 .9rem var(--f-body);color:#CBE5E1;margin-top:2px}
 
 /* ---------- chiffres en direct ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px dotted var(--line-strong);margin-top:6px}
@@ -554,7 +529,6 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 .perdu{text-align:center;padding:clamp(60px,12vw,140px) 0}
 .perdu .grand{font:700 clamp(5rem,20vw,11rem)/1 var(--f-display);margin:0;color:var(--ink);opacity:.9}
 .eco .eco-logo.nu{background:transparent;border:0}
-.f-iles .f-ile{font:600 13px var(--f-body);fill:#CBE5E1;text-anchor:middle}
 
 /* ---------- petits écrans : l'en-tête reste sur une ligne ---------- */
 @media(max-width:600px){
@@ -577,3 +551,5 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
   .nav-actions .btn-sm{min-height:40px;padding:6px 10px}
 }
 @media(max-width:380px){.logo-txt{display:none}}
+
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
