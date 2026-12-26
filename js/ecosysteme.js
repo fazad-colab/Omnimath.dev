@@ -14,7 +14,7 @@ const ECOSYSTEME = [
              "Formats modernes HEIC/AVIF et extraction d'images d'une vidéo (options)",
              "Image de fond personnalisable depuis la galerie"],
     liens: [{ t: "Présentation et installation", u: "korastudio.html", interne: true }, { t: "Code sur GitHub", u: "https://github.com/fazad-colab/Korastudio" }], sombre: true },
-  { icone: "AM", nom: "Arène Mathématique", type: "Jeu web (PWA) · v1.5.6",
+  { image: "assets/logo-arene.png", nom: "Arène Mathématique", type: "Jeu web (PWA) · v1.5.6",
     texte: "Un jeu de combat tactique fondé sur de vraies lois mathématiques, jouable hors ligne sur téléphone.",
     points: ["Arène 2D animée, puzzles, tutoriel, défi du jour et replays",
              "Modes solo, duo et équipe", "Campagne, épreuves, forge de puzzles et Le Livre", "Mode Classé (serveur pas encore en ligne)", "Discussion dans l'arène, voix et musique",
