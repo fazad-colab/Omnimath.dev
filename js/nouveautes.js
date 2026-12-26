@@ -1,7 +1,7 @@
 // Journal des nouveautés : AJOUTE une entrée en haut de la liste à chaque mise à jour (rien d'autre à modifier).
 const NOUVEAUTES = [
   { version: "Décembre 2026", titre: "Les applications à jour", points: [
-    "Arène Mathématique passe en version 1.5.5.",
+    "Arène Mathématique passe en version 1.5.6.",
     "KoraStudio 1.13.45 : Mes documents, dossiers administratifs et signature, FFmpeg intégré.",
     "Math Quiz Comores 1.9.0 : liens de téléchargement ajoutés sur le site.",
     "Nouvelles pages : confidentialité, sécurité, conditions d'utilisation et publication."] },
