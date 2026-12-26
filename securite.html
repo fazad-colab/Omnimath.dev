@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sécurité — Omnimath.dev</title>
+  <title>Politique de Sécurité — Math Quiz Comores</title>
   <meta name="author" content="Fazad Nassur" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0F2A44" />
@@ -12,7 +12,7 @@
 // Ambiance choisie : appliquée avant l'affichage pour éviter tout clignotement.
 (function(){try{var a=localStorage.getItem("omnimath_ambiance");if(["marine","cahier","tableau","arcade"].indexOf(a)>-1)document.documentElement.setAttribute("data-ambiance",a)}catch(e){}})();
 </script>
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
 <a class="sr" href="#contenu">Aller au contenu</a>
@@ -56,7 +56,7 @@
     </div>
   </div>
 </header>
-<main class="wrap"><h1>Sécurité</h1><p class="muted">Mise à jour : 26 décembre 2026</p><h2>Votre compte</h2><p>Choisissez un mot de passe unique et ne le partagez jamais.</p><h2>Téléchargements</h2><p>Installez les applications uniquement depuis les liens officiels de ce site.</p><h2>Signaler une faille</h2><p>Écrivez-nous en privé via la page Contact, sans publier les détails ni consulter les données d’autrui.</p><h2>Limites</h2><p>Aucun système n’est totalement sûr. Tout incident touchant vos données sera signalé aux personnes concernées.</p></main>
+<main class="wrap"><h1>Politique de Sécurité — Math Quiz Comores</h1><p class="muted">Dernière mise à jour : 26 décembre 2026</p><p>Éditeur : Omnimath (Omnimath.dev) — Administrateur unique : fazad-colab</p><p>La protection de l’intégrité des comptes, des données pédagogiques et de l’infrastructure serveur de Math Quiz Comores repose sur les mesures techniques suivantes mises en œuvre par fazad-colab :</p><h2>1. Sécurité des échanges réseau</h2><ul><li>Toutes les communications entre l’application Android et l’API serveur (synchronisation, duels, récupération de compte, boîte de réception) sont chiffrées via le protocole HTTPS / TLS.</li></ul><h2>2. Protection des comptes et récupération</h2><ul><li>Les mots de passe sont chiffrés (hachés) avant tout enregistrement en base de données et ne sont jamais stockés ni transmis en clair.</li><li>Le système de récupération de compte repose sur l’envoi de codes ou jetons de vérification temporaires à l’adresse e-mail enregistrée par l’utilisateur.</li></ul><h2>3. Sécurisation du serveur et administration unique</h2><ul><li>L’infrastructure serveur hébergée sur PythonAnywhere ainsi que les bases de données sont administrées exclusivement par fazad-colab, avec un accès restreint par authentification forte.</li><li>Des mécanismes de validation côté serveur contrôlent les scores, les rangs et les récompenses de signalement de bugs afin de prévenir toute falsification ou triche.</li></ul><h2>4. Traitement local sécurisé</h2><ul><li>Les données mises en cache hors-ligne et les préférences locales sur l’appareil Android sont isolées dans l’espace de stockage privé de l’application.</li></ul><h2>5. Signalement de faille de sécurité</h2><p>Tout utilisateur ou chercheur identifiant une vulnérabilité technique est invité à la signaler de manière responsable via le système de signalement intégré à l’application ou par e-mail à <a href="mailto:Omnimath.dev@gmail.com">Omnimath.dev@gmail.com</a>.</p></main>
 
 <footer class="foot">
   <div class="wrap">
@@ -95,15 +95,15 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <noscript><div class="bandeau-serveur">JavaScript est désactivé : active-le pour te connecter. Tu peux quand même <a href="https://fazadnassur.pythonanywhere.com/mot-de-passe-oublie">récupérer ton compte ici</a>.</div></noscript>
 
-<script src="js/config.js?v=7"></script>
-<script src="js/dom.js?v=7"></script>
-<script src="js/api.js?v=7"></script>
-<script src="js/rangs.js?v=7"></script>
-<script src="js/classement.js?v=7"></script>
-<script src="js/compte.js?v=7"></script>
-<script src="js/interface.js?v=7"></script>
-<script src="js/ambiance.js?v=7"></script>
-<script src="js/demarrage.js?v=7"></script>
+<script src="js/config.js?v=8"></script>
+<script src="js/dom.js?v=8"></script>
+<script src="js/api.js?v=8"></script>
+<script src="js/rangs.js?v=8"></script>
+<script src="js/classement.js?v=8"></script>
+<script src="js/compte.js?v=8"></script>
+<script src="js/interface.js?v=8"></script>
+<script src="js/ambiance.js?v=8"></script>
+<script src="js/demarrage.js?v=8"></script>
 <script>
 // Si un script n'a pas pu se charger (fichier absent du dossier js/, vieux cache…), on le dit clairement au lieu de laisser des boutons morts.
 window.addEventListener("load", function () {

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr" data-ambiance="marine">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conditions Générales d’Utilisation — Arène Mathématique</title>
+  <meta name="author" content="Fazad Nassur" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0F2A44" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script>
+// Ambiance choisie : appliquée avant l'affichage pour éviter tout clignotement.
+(function(){try{var a=localStorage.getItem("omnimath_ambiance");if(["marine","cahier","tableau","arcade"].indexOf(a)>-1)document.documentElement.setAttribute("data-ambiance",a)}catch(e){}})();
+</script>
+  <link rel="stylesheet" href="style.css?v=8" />
+</head>
+<body>
+<a class="sr" href="#contenu">Aller au contenu</a>
+<div class="bandeau-serveur" id="bandeauServeur" hidden role="alert">Le serveur est injoignable pour le moment. Les pages publiques restent consultables ; réessaie dans un instant.</div>
+
+<header class="nav" id="haut">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html" aria-label="Omnimath.dev, accueil">
+      <img class="logo-img" src="assets/favicon.png" alt="" width="42" height="42" />
+      <span class="logo-txt"><b>OMNIMATH<i>.dev</i></b><small>Apprentissage mathématique innovant</small></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="ecosysteme.html">Écosystème</a>
+      <a href="rangs.html">Rangs</a>
+      <a href="classement.html">Classement</a>
+      <a href="outils.html">Outils</a>
+      <details class="plus">
+        <summary>Plus</summary>
+        <div class="plus-liste">
+          <a href="math-quiz.html">Math Quiz Comores</a>
+          <a href="korastudio.html">KoraStudio</a>
+          <a href="nous.html">Qui sommes-nous</a>
+          <a href="nouveautes.html">Nouveautés</a>
+          <a href="aide.html">Aide</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </details>
+    </nav>
+    <div class="nav-actions">
+      <span class="etat-serveur" data-etat="off" title="État du serveur"><i></i><span class="etat-texte">…</span></span>
+      <div class="ambiance-zone">
+        <button class="ambiance-bouton" id="ambianceBouton" type="button" aria-label="Changer l'ambiance du site" aria-expanded="false" aria-controls="ambianceMenu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18c2 0 1-3 3-3h3c2 0 3-2 3-4a9 11 0 00-9-11zM7.5 11h.01M11 7h.01M16 9h.01"/></svg></button>
+        <div class="ambiance-menu" id="ambianceMenu" hidden>
+          <p>Choisis l'ambiance du site :</p>
+          <div data-ambiance-liste></div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btnCompte" type="button">Connexion</button>
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap"><h1>Conditions Générales d’Utilisation — Arène Mathématique</h1><p class="muted">Dernière mise à jour : 26 décembre 2026</p><p>Éditeur : Omnimath (Omnimath.dev). Développement et administration : fazad-colab. Contact : <a href="mailto:Omnimath.dev@gmail.com">Omnimath.dev@gmail.com</a>.</p><p>Statut : version en développement, accès anticipé gratuit.</p><p>L’accès, le téléchargement ou l’utilisation d’Arène Mathématique impliquent l’acceptation pleine et entière des présentes conditions.</p><h2>1. Statut de développement et gratuité</h2><ul><li>Le jeu est proposé gratuitement en cours de développement. Tout utilisateur peut télécharger et tester les nouvelles versions.</li><li>Des fonctionnalités, règles d’équilibrage, puzzles ou classements peuvent être modifiés ou réinitialisés entre deux versions sans préavis.</li></ul><h2>2. Le jeu et ses contenus</h2><ul><li>Un moteur de calcul symbolique et de preuve mathématique.</li><li>Campagne, épreuves (Trials), forge de puzzles, combats (Battle) et classement (Ranked).</li><li>Une ressource pédagogique intégrée : Arène Mathématique : Le Livre.</li></ul><h2>3. Conduite, chat et fair-play</h2><p>Dans les modes multijoueurs, la Forge et le chat, il est strictement interdit de :</p><ul><li>Tenir des propos injurieux, haineux, discriminatoires ou obscènes, ou harceler d’autres joueurs.</li><li>Exploiter des bugs, utiliser des programmes externes ou falsifier des requêtes pour fausser les combats ou le classement.</li><li>Tenter de perturber ou saturer les serveurs.</li></ul><p>fazad-colab peut bannir temporairement ou définitivement un joueur qui ne respecte pas ces règles.</p><h2>4. Propriété intellectuelle et licence</h2><ul><li>Le jeu, son moteur, son interface, ses musiques, ses visuels et Le Livre sont créés et administrés par fazad-colab pour Omnimath, sous réserve des conditions de la licence LICENSE.</li><li>Les puzzles créés via la Forge restent partagés dans l’esprit communautaire et éducatif du jeu.</li></ul><h2>5. Responsabilité</h2><p>Le logiciel est fourni gratuitement « en l’état » : l’absence de bugs, d’erreurs d’évaluation ou d’interruptions n’est pas garantie.</p><h2>6. Droit applicable</h2><p>Droit de l’Union des Comores. Une solution amiable sera recherchée avant toute action devant les juridictions de Moroni.</p></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grille">
+      <div>
+        <p><b>Omnimath.dev</b></p>
+        <p class="muted">Éducation aux Comores par le numérique — développé aux Comores par Fazad Nassur.</p>
+        <p class="muted small">Tes données (nom, île, e-mail, classe, statistiques de jeu) servent uniquement au fonctionnement de la plateforme. Mots de passe stockés de façon chiffrée.</p>
+      </div>
+      <div>
+        <h4>Le site</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="ecosysteme.html">Écosystème</a></li>
+          <li><a href="math-quiz.html">Math Quiz Comores</a></li><li><a href="https://github.com/fazad-colab/MonQuizKivy/releases/" rel="noopener">Télécharger Math Quiz</a></li><li><a href="https://fazad-colab.github.io/Arene-Maths/" rel="noopener">Arène Maths</a></li>
+          <li><a href="korastudio.html">KoraStudio</a></li>
+          <li><a href="nouveautes.html">Nouveautés</a></li>
+          <li><a href="nous.html">Qui sommes-nous</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Communauté</h4>
+        <ul>
+          <li><a href="rangs.html">Rangs</a></li>
+          <li><a href="classement.html">Classement</a></li>
+          <li><a href="outils.html">Outils</a></li>
+          <li><a href="aide.html">Aide</a></li>
+          <li><a href="contact.html">Contact</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="securite.html">Sécurité</a></li><li><a href="utilisation.html">Conditions d’utilisation</a></li><li><a href="publication.html">Règles de publication</a></li><li><a href="accord.html">Accord de confidentialité (testeurs et collaborateurs)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-bas">© 2026 Omnimath.dev — Tous droits réservés.</p>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript><div class="bandeau-serveur">JavaScript est désactivé : active-le pour te connecter. Tu peux quand même <a href="https://fazadnassur.pythonanywhere.com/mot-de-passe-oublie">récupérer ton compte ici</a>.</div></noscript>
+
+<script src="js/config.js?v=8"></script>
+<script src="js/dom.js?v=8"></script>
+<script src="js/api.js?v=8"></script>
+<script src="js/rangs.js?v=8"></script>
+<script src="js/classement.js?v=8"></script>
+<script src="js/compte.js?v=8"></script>
+<script src="js/interface.js?v=8"></script>
+<script src="js/ambiance.js?v=8"></script>
+<script src="js/demarrage.js?v=8"></script>
+<script>
+// Si un script n'a pas pu se charger (fichier absent du dossier js/, vieux cache…), on le dit clairement au lieu de laisser des boutons morts.
+window.addEventListener("load", function () {
+  var manque = ["Api", "Compte", "Direct", "Rangs"].filter(function (n) { try { return eval("typeof " + n) === "undefined"; } catch (e) { return true; } });
+  if (manque.length) {
+    var b = document.getElementById("bandeauServeur");
+    b.textContent = "Le site n'a pas chargé correctement (" + manque.join(", ") + "). Vide le cache du navigateur et recharge la page ; si cela continue, vérifie que le dossier js/ est bien publié.";
+    b.hidden = false;
+  }
+});
+</script>
+</body>
+</html>
